@@ -99,6 +99,12 @@ enum floors {
 
 global.zombies = 0;
 
+enum teams {
+    none = 0,
+    north = 1,
+    south = 2
+}
+
 enum genders {
     male = 0,
     female = 1,
@@ -109,6 +115,12 @@ global.name_pool = [
     ["Abe"],
     ["Alice"],
     ["Alex"]
+]
+
+global.human_sprite_pool = [
+    [spr_male1],
+    [spr_female1],
+    [spr_neuter1]
 ]
 
 global.need_to_save = false;

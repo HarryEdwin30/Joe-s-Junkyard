@@ -6,3 +6,5 @@
  * you know what only do that if you REALLY want to
  * 
  * THERE IS A REALLY BAD BUG WHERE THEY PHASE THROUGH THE DOORS AND WINDOWS
+ * 
+ * i think i fixed it
