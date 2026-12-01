@@ -360,6 +360,8 @@ if place_meeting(x, y, global.breakable_obstacles){
             path_end();
             var test_x = x;
             var test_y = y;
+            var prev_x = test_x;
+            var prev_y = test_y;
             var radius = 2;
             var max_radius = 32;
             var found = false;
@@ -375,10 +377,13 @@ if place_meeting(x, y, global.breakable_obstacles){
                     }
                     
                     if (_is_empty) {
-                        test_x = check_x;
-                        test_y = check_y;
+                        test_x = prev_x;
+                        test_y = prev_y;
                         found = true;
                         break;
+                    } else {
+                        prev_x = check_x;
+                        prev_y = check_y;
                     }
                 }
                 radius += 4;

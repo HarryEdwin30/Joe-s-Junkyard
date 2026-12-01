@@ -17,6 +17,9 @@ flee = function() { //shit's getting fuckery. this is the most disgusting shit i
     var nearest_zombie = instance_nearest(x, y, obj_zombie_parent);
     var zombie_dist = point_distance(x, y, nearest_zombie.x, nearest_zombie.y);
     var zombie_min_dist = 128;
+    if (zombie_dist < 32) {
+    	zombie_min_dist = 64;
+    }
     if (zombie_dist < zombie_min_dist) {
         var offset = 1;
         var dirs = [
