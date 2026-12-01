@@ -46,6 +46,8 @@ initialize = function(none_size, north_size, south_size) {
             name: name,
             sprite: sprite,
             squad: undefined,
+            m_spd: 2,
+            hp: 100,
         };
         
         array_push(survivors[team], survivor);
@@ -104,16 +106,19 @@ function summon_squad(x, y, team, number_of_members) {
         for (var i = 0; i < iterations; i++) {
             members[i].squad = squad;
             var max_dist = 30;
-            var spawn_x = irandom_range(x - max_dist, x + max_dist);
-            var spawn_y = irandom_range(y - max_dist, y + max_dist);
-            instance_create_layer(spawn_x, spawn_y, ml, obj_survivor, members[i]);
+            for (var j = 0; j < 1000; j++) { //just in case
+            	var spawn_x = irandom_range(x - max_dist, x + max_dist);
+                var spawn_y = irandom_range(y - max_dist, y + max_dist);
+                if (!position_meeting(spawn_x, spawn_y, global.closed_obstacles)) {
+                	instance_create_layer(spawn_x, spawn_y, ml, obj_survivor, members[i]);
+                    break;
+                }
+            }
         }
     }
-    show_debug_message(array_length(survivors[teams.north]));
 }
 
 if (!initialized) {
 	initialize(10, 20, 20);
     initialized = true;
-    show_debug_message(array_length(survivors[teams.north]));
 }

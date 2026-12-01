@@ -218,8 +218,8 @@ var target = noone
 
 var detection_range = 200;
 if global.invisible = true{
-    if (instance_exists(obj_survivor_test)) {
-        target = instance_nearest(x, y, obj_survivor_test);
+    if (instance_exists(obj_survivor)) {
+        target = instance_nearest(x, y, obj_survivor);
     }
 }
 else {
