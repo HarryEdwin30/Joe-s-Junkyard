@@ -111,6 +111,11 @@ enum genders {
     neuter = 2
 }
 
+enum squad_states {
+    idle = 0,
+    follow_leader = 1,
+}
+
 global.name_pool = [
     ["Abe"],
     ["Alice"],

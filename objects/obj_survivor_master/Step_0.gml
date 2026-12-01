@@ -1,3 +1,3 @@
 if (mouse_check_button_pressed(mb_right)) {
-    summon_survivor(mouse_x, mouse_y);
+    summon_squad(mouse_x, mouse_y, teams.north, 3);
 }
