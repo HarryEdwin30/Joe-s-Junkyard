@@ -133,7 +133,7 @@ flee = function() {
     	return;
     }
     var zombie_dist = point_distance(x, y, nearest_zombie.x, nearest_zombie.y);
-    var zombie_min_dist = 128;
+    var zombie_min_dist = 256;
     if (zombie_dist < zombie_min_dist) {
         sprint = true;
         var offset = 1;
