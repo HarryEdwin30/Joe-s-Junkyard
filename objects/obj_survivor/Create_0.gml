@@ -124,11 +124,21 @@ wander = function() {
     iwillfindyouandiwillrapeyou(wander_target_x, wander_target_y, m_spd);
 }
 
+find_nearest_zombie = function(tx, ty) {
+    var nearest = instance_nearest(tx, ty, obj_zombie_parent);
+    var nearest_dist = point_distance(tx, ty, nearest.x, nearest.y);
+    var nearest_vis = instance_nearest_visible(tx, ty, obj_zombie_parent);
+    var min_dist = 64;
+    if (nearest_dist < min_dist) {
+    	return nearest;
+    }
+    return nearest_vis;
+}
 flee = function() {
     if (!instance_exists(obj_zombie_parent)) {
     	return;
     }
-    var nearest_zombie = instance_nearest_visible(x, y, obj_zombie_parent);
+    var nearest_zombie = find_nearest_zombie(x, y);
     if (nearest_zombie == noone) {
     	return;
     }
@@ -149,27 +159,30 @@ flee = function() {
         ];
         var dir_count = array_length(dirs);
         var tilemap = layer_tilemap_get_id("obstacles");
+        var obstacles = [tilemap, obj_zombie_parent];
         var found = false;
         var closed_dirs = [];
         for (var i = 0; i < 500; i++) {
             if (found) {
             	break;
             } else if (dir_count <= 0) {
-                var best_index = 0;
-                for (var j = 0; j < array_length(closed_dirs); j++) {
-                	if (closed_dirs[j].dist > closed_dirs[best_index].dist) {
-                    	best_index = j;
+                var closed_dirs_length = array_length(closed_dirs);
+                if (closed_dirs_length > 0) {
+                    var best_index = 0;
+                    for (var j = 0; j < closed_dirs_length; j++) {
+                    	if (closed_dirs[j].dist > closed_dirs[best_index].dist) {
+                        	best_index = j;
+                        }
                     }
+                    var tx = closed_dirs[best_index].tx;
+                    var ty = closed_dirs[best_index].ty;
+                    iwillfindyouandiwillrapeyou(tx, ty, m_spd);
                 }
-                var tx = closed_dirs[best_index].tx;
-                var ty = closed_dirs[best_index].ty;
-                iwillfindyouandiwillrapeyou(tx, ty, m_spd);
             	break;
             }
         	for (var d = 0; d < dir_count; d++) {
                 dirs[d].tx += dirs[d].dx;
                 dirs[d].ty += dirs[d].dy;
-                var obstacles = [tilemap, obj_zombie_parent];
                 var kill_dir = false;
                 if (place_meeting(dirs[d].tx, dirs[d].ty, obstacles)) {
                     kill_dir = true;
@@ -180,23 +193,34 @@ flee = function() {
                     }
                 }
                 if (kill_dir) {
-                	var end_x = dirs[d].tx - dirs[d].dx;
+                    var end_x = dirs[d].tx - dirs[d].dx;
                     var end_y = dirs[d].ty - dirs[d].dx;
-                    var closest = instance_nearest(dirs[d].tx, dirs[d].ty, obj_zombie_parent);
-                    var dist = point_distance(end_x, end_y, closest.x, closest.y);
-                    var closed_dir = {
-                        tx: end_x,
-                        ty: end_y,
-                        dist: dist
+                    if (!place_meeting(end_x, end_y, obj_zombie_parent)) {
+                        while (place_meeting(end_x, end_y, tilemap)) {
+                        	end_x -= dirs[d].dx;
+                            end_y -= dirs[d].dy;
+                        }
+                        var closest = find_nearest_zombie(end_x, end_y);
+                        var dist;
+                        if (closest == noone) {
+                        	dist = infinity;
+                        } else {
+                            dist = point_distance(end_x, end_y, closest.x, closest.y);
+                        }
+                        var closed_dir = {
+                            tx: end_x,
+                            ty: end_y,
+                            dist: dist
+                        }
+                        array_push(closed_dirs, closed_dir);
                     }
-                    array_push(closed_dirs, closed_dir);
                     array_delete(dirs, d, 1);
                     dir_count -= 1;
                     continue;
                 } else {
                     var test_dist = point_distance(dirs[d].tx, dirs[d].ty, dirs[d].nearest.x, dirs[d].nearest.y);
                     if (test_dist > zombie_min_dist) {
-                        dirs[d].nearest = instance_nearest_visible(dirs[d].tx, dirs[d].ty, obj_zombie_parent);
+                        dirs[d].nearest = find_nearest_zombie(dirs[d].tx, dirs[d].ty);
                         if (dirs[d].nearest != noone) {
                             test_dist = point_distance(dirs[d].tx, dirs[d].ty, dirs[d].nearest.x, dirs[d].nearest.y);
                             if (test_dist > zombie_min_dist) {

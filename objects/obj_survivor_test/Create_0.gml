@@ -238,24 +238,6 @@ run_away = function(xx, yy, sd) {
     ty = cy;
     iwillfindyouandiwillrapeyou(tx, ty, m_spd);
 }
-function push_away(target, push_speed) {
-    with (target){
-        if (id != other.id){
-            var dist = point_distance(x, y, other.x, other.y);
-            var min_dist = 16;
-            
-            if (dist < min_dist && dist > 0){
-                var dir = point_direction(x, y, other.x, other.y);
-                var test_x = other.x + lengthdir_x(push_speed, dir);
-                var test_y = other.y + lengthdir_y(push_speed, dir);
-                if !place_meeting(test_x, test_y, global.closed_obstacles){
-                    other.x += lengthdir_x(push_speed, dir);
-                    other.y += lengthdir_y(push_speed, dir);
-                }
-            }
-        }
-    }
-}
 
 push_delay = 0;
 push_delay_max = 5;

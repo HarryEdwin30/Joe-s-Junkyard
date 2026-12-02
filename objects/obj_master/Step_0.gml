@@ -131,6 +131,7 @@ if (global.game_started) {
                 	if (instance_exists(types[i])) {
                     	instance_destroy(types[i]);
                     }
+                    instance_destroy(obj_survivor);
                 }
             }
             if keyboard_check_pressed(ord("L")){

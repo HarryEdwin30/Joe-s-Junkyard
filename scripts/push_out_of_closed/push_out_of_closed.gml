@@ -1,5 +1,6 @@
 function push_out_of_closed(){
-    if (place_meeting(x, y, global.closed_obstacles)) {
+    var obstacles = global.closed_obstacles;
+    if (place_meeting(x, y, obstacles)) {
         var commit = true;
         if (place_meeting(x, y, obj_window)) {
         	var window = instance_nearest(x, y, obj_window);
@@ -11,11 +12,10 @@ function push_out_of_closed(){
             if (door.open) {
             	commit = false;
             }
-        } else if (!position_meeting(x, y, global.closed_obstacles)) { //this is to prevent getting stuck where walls turn
+        } else if (!position_meeting(x, y, obstacles)) { //this is to prevent getting stuck where walls turn
             commit = false;
         }
         if (commit) {
-            m_spd = 0;
             path_end();
             var offset = 1;
             var dirs = [
@@ -29,7 +29,7 @@ function push_out_of_closed(){
                 for (var d = 0; d < array_length(dirs); d++) {
                 	dirs[d].tx += dirs[d].dx;
                     dirs[d].ty += dirs[d].dy;
-                    if (!place_meeting(dirs[d].tx, dirs[d].ty, global.closed_obstacles)) {
+                    if (!place_meeting(dirs[d].tx, dirs[d].ty, obstacles)) {
                         if (breaking_something) {
                         	x = dirs[d].tx - dirs[d].dx;
                             y = dirs[d].ty - dirs[d].dy;

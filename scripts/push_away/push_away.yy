@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"push_away",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"push_away",
+  "parent":{
+    "name":"scripts",
+    "path":"folders/scripts.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}
