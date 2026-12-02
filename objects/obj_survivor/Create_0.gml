@@ -1,9 +1,35 @@
 sprite_index = sprite;
+mask_index = sprite_index;
 
 if (squad != undefined) {
     if (tag == squad.leader_tag) {
     	squad.leader = id;
-        squad.state = squad_states.follow_leader;
+    }
+}
+
+move_tick_delay_max = 15;
+move_tick_delay = 0;
+
+m_spd = base_spd;
+sprint = false;
+stamina = base_stamina;
+dstamina = 0.2;
+sprint_check = function() {
+    if (sprint) {
+    	if (stamina > 0) {
+        	stamina -= dstamina;
+            m_spd *= 2;
+        } else {
+            stamina = 0;
+            sprint = false;
+        }
+    } else {
+        if (stamina < base_stamina) {
+        	stamina += dstamina;
+            if (stamina > base_stamina) {
+            	stamina = base_stamina;
+            }
+        }
     }
 }
 
@@ -22,22 +48,33 @@ footstep_check = function() {
     }
 }
 
-window_check = function() { //stole this from the old survivor
+breaking_something = false;
+break_delay_max = 0;
+break_delay = break_delay_max;
+target_door = noone;
+obstacle_check = function() {
+    breaking_something = false;
     if (place_meeting(x, y, obj_window)) {
+        m_spd /= 2;
         var window = instance_nearest(x, y, obj_window);
         if (!window.broken or window.boards) {
-            var sound_to_play = choose(windowbang1, windowbang2);
-            if (window.boards) {
-            	sound_to_play = choose(boardbang1, boardbang2);
-            }
-            deal_damage(25, sound_to_play, window, x, y);
+            breaking_something = true;
             push_out_of_closed();
+            if (break_delay > 0) {
+            	break_delay -= 1;
+            } else {
+                var delay_min = 10;
+                var delay_max = 30;
+                break_delay_max = irandom_range(delay_min, delay_max);
+                break_delay = break_delay_max;
+                var sound_to_play = choose(windowbang1, windowbang2);
+                if (window.boards) {
+                	sound_to_play = choose(boardbang1, boardbang2);
+                }
+                deal_damage(10, sound_to_play, window, x, y);
+            }
         }
     }
-}
-
-target_door = noone;
-door_check = function() {
     if (target_door == noone) {
     	if (place_meeting(x, y, obj_door)) {
         	target_door = instance_nearest(x, y, obj_door);
@@ -46,11 +83,48 @@ door_check = function() {
             }
         }
     } else {
-        
+        var dist = point_distance(x, y, target_door.cx, target_door.cy);
+        var max_dist = 32;
+        if (dist > max_dist) {
+        	door_open(target_door);
+            target_door = noone;
+        }
     }
 }
 
-flee = function() { //shit's getting fuckery. this is the most disgusting shit i've ever seen in my fucking life. i deserve to die for this
+wander_delay_max = 0;
+wander_delay = wander_delay_max;
+wander_target_x = x;
+wander_target_y = y;
+wander = function() {
+    if (wander_delay > 0) {
+    	wander_delay -= 1;
+    } else {
+        var max_dist = 64;
+        var delay_min = 60 / move_tick_delay_max;
+        var delay_max = 180 / move_tick_delay_max;
+        wander_delay_max = irandom_range(delay_min, delay_max);
+        wander_delay = wander_delay_max;
+        for (var i = 0; i < 100; i++) {
+            var min_x = x - max_dist;
+            var max_x = x + max_dist;
+            var min_y = y - max_dist;
+            var max_y = y + max_dist;
+        	var target_x = irandom_range(min_x, max_x);
+            var target_y = irandom_range(min_y, max_y);
+            if (point_in_rectangle(target_x, target_y, 0, 0, room_width, room_height)) { //idk bro just in case
+                if (!position_meeting(target_x, target_y, global.closed_obstacles)) {
+                    wander_target_x = target_x;
+                    wander_target_y = target_y;
+                    break;
+                }
+            }
+        }
+    }
+    iwillfindyouandiwillrapeyou(wander_target_x, wander_target_y, m_spd);
+}
+
+flee = function() {
     if (!instance_exists(obj_zombie_parent)) {
     	return;
     }
@@ -61,6 +135,7 @@ flee = function() { //shit's getting fuckery. this is the most disgusting shit i
     var zombie_dist = point_distance(x, y, nearest_zombie.x, nearest_zombie.y);
     var zombie_min_dist = 128;
     if (zombie_dist < zombie_min_dist) {
+        sprint = true;
         var offset = 1;
         var dirs = [
             {dx: -offset, dy: 0, tx: x, ty: y, nearest: nearest_zombie},
@@ -96,17 +171,17 @@ flee = function() { //shit's getting fuckery. this is the most disgusting shit i
                 dirs[d].ty += dirs[d].dy;
                 var obstacles = [tilemap, obj_zombie_parent];
                 var kill_dir = false;
-                if (position_meeting(dirs[d].tx, dirs[d].ty, obstacles)) {
+                if (place_meeting(dirs[d].tx, dirs[d].ty, obstacles)) {
                     kill_dir = true;
-                } else if (position_meeting(dirs[d].tx, dirs[d].ty, obj_window)) {
-                    var window = instance_position(dirs[d].tx, dirs[d].ty, obj_window);
+                } else if (place_meeting(dirs[d].tx, dirs[d].ty, obj_window)) {
+                    var window = instance_place(dirs[d].tx, dirs[d].ty, obj_window);
                     if (window.boards) {
                     	kill_dir = true;
                     }
                 }
                 if (kill_dir) {
-                	var end_x = dirs[d].tx - offset;
-                    var end_y = dirs[d].ty - offset;
+                	var end_x = dirs[d].tx - dirs[d].dx;
+                    var end_y = dirs[d].ty - dirs[d].dx;
                     var closest = instance_nearest(dirs[d].tx, dirs[d].ty, obj_zombie_parent);
                     var dist = point_distance(end_x, end_y, closest.x, closest.y);
                     var closed_dir = {
@@ -162,32 +237,37 @@ follow_leader = function() {
     }
 }
 
-move_tick_delay_max = 15;
-move_tick_delay = 0;
 tick_move = function() {
-    var zombie_too_close = false;
-    if (instance_exists(obj_zombie_parent)) {
-    	var nearest_zombie = instance_nearest_visible(x, y, obj_zombie_parent);
-        if (nearest_zombie != noone) {
-            var z_dist = point_distance(x, y, nearest_zombie.x, nearest_zombie.y);
-            var min_dist = 32;
-            if (z_dist < min_dist) {
-            	zombie_too_close = true;
+    if (move_tick_delay > 0) {
+    	move_tick_delay -= 1;
+    } else {
+        sprint = false; //couldn't think of anywhere else to reset sprint
+        move_tick_delay = move_tick_delay_max;
+        var zombie_too_close = false;
+        if (instance_exists(obj_zombie_parent)) {
+        	var nearest_zombie = instance_nearest_visible(x, y, obj_zombie_parent);
+            if (nearest_zombie != noone) {
+                var z_dist = point_distance(x, y, nearest_zombie.x, nearest_zombie.y);
+                var min_dist = 32;
+                if (z_dist < min_dist) {
+                	zombie_too_close = true;
+                }
             }
         }
-    }
-    if (zombie_too_close) {
-    	flee();
-    } else if (squad != undefined) {
-        if (tag == squad.leader_tag) {
+        if (zombie_too_close) {
         	flee();
-        } else {
-            switch (squad.state) {
-            	case squad_states.idle:
-                    break;
-                case squad_states.follow_leader:
-                    follow_leader();
-                    break;
+        } else if (squad != undefined) {
+            if (tag == squad.leader_tag) {
+                wander();
+            	flee();
+            } else {
+                switch (squad.state) {
+                	case squad_states.idle:
+                        break;
+                    case squad_states.follow_leader:
+                        follow_leader();
+                        break;
+                }
             }
         }
     }

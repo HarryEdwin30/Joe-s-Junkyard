@@ -1,33 +1,34 @@
 function push_out_of_closed(){
-    path_end();
-    var test_x = x;
-    var test_y = y;
-    var radius = 2;
-    var max_radius = 32;
-    var found = false;
-    
-    while (!found && radius < max_radius) {
-        for (var angle = 0; angle < 360; angle += 45) {
-            var check_x = x + lengthdir_x(radius, angle);
-            var check_y = y + lengthdir_y(radius, angle);
-            
-            var _is_empty = true;
-            if (place_meeting(check_x, check_y, global.closed_obstacles)) {
-                _is_empty = false;
+    if (place_meeting(x, y, global.closed_obstacles)) {
+        m_spd = 0;
+        path_end();
+        var offset = 1;
+        var dirs = [
+            {dx: -offset, dy: 0, tx: x, ty: y},
+            {dx: offset, dy: 0, tx: x, ty: y},
+            {dx: 0, dy: -offset, tx: x, ty: y},
+            {dx: 0, dy: offset, tx: x, ty: y},
+        ];
+        var found = false;
+        for (var i = 0; i < 100; i++) {
+            for (var d = 0; d < array_length(dirs); d++) {
+            	dirs[d].tx += dirs[d].dx;
+                dirs[d].ty += dirs[d].dy;
+                if (!place_meeting(dirs[d].tx, dirs[d].ty, global.closed_obstacles)) {
+                    if (breaking_something) {
+                    	x = dirs[d].tx - dirs[d].dx;
+                        y = dirs[d].ty - dirs[d].dy;
+                    } else {
+                        x = dirs[d].tx;
+                        y = dirs[d].ty;
+                    }
+                    found = true;
+                    break;
+                }
             }
-            
-            if (_is_empty) {
-                test_x = check_x;
-                test_y = check_y;
-                found = true;
-                break;
+            if (found) {
+            	break;
             }
         }
-        radius += 4;
-    }
-    
-    if (found) {
-        x = test_x;
-        y = test_y;
     }
 }

@@ -72,9 +72,9 @@ if stamina > max_stamina stamina = max_stamina;
 if stamina < 0 stamina = 0;
 
 if !global.godmode and stamina > 0 and is_running = true and (keyboard_check(ord("D")) or keyboard_check(ord("A")) or keyboard_check(ord("S")) or keyboard_check(ord("W"))){
-    stamina -= 0.2;
+    stamina -= dstamina;
 }
-if !is_running and !keyboard_check(vk_shift) stamina += 0.2;
+if !is_running and !keyboard_check(vk_shift) stamina += dstamina;
 
 if place_meeting(x, y, obj_zombie_parent) and global.godmode = false{
     def_m_spd = 0.5;

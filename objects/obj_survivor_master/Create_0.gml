@@ -38,6 +38,10 @@ initialize = function(none_size, north_size, south_size) {
         var gender = irandom_range(0, 2);
         var name = arv(global.name_pool[gender]);
         var sprite = arv(global.human_sprite_pool[gender]);
+        var base_hp = 100;
+        var hp = base_hp;
+        var base_spd = 1;
+        var base_stamina = 100;
         
         var survivor = {
             tag: tag,
@@ -46,8 +50,10 @@ initialize = function(none_size, north_size, south_size) {
             name: name,
             sprite: sprite,
             squad: undefined,
-            m_spd: 2,
-            hp: 100,
+            base_hp: base_hp,
+            hp: hp,
+            base_spd: base_spd,
+            base_stamina: base_stamina,
         };
         
         array_push(survivors[team], survivor);
@@ -92,12 +98,14 @@ function summon_squad(x, y, team, number_of_members) {
         }
         
         var leader_tag = arv(members).tag;
+        var leader = noone;
+        var state = squad_states.follow_leader;
         
         var squad = {
             members: members,
             leader_tag: leader_tag,
-            leader: noone,
-            state: squad_states.idle,
+            leader: leader,
+            state: state,
         }
         
         array_push(squads, squad);

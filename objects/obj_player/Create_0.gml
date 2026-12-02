@@ -9,6 +9,7 @@ can_run = true;
 def_max_stamina = 100;
 max_stamina = def_max_stamina;
 stamina = max_stamina;
+dstamina = 0.2;
 can_move = true;
 push_cooldown_max = 60;
 push_cooldown = 0;

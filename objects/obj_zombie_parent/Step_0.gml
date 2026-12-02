@@ -64,23 +64,11 @@ if (hp < last_hp) {
 }
 
 if instance_exists(obj_player){
-    var cam = view_camera[0];
-    
-    var camx1 = camera_get_view_x(cam);
-    var camy1 = camera_get_view_y(cam);
-    var camx2 = camera_get_view_x(cam) + camera_get_view_width(cam);
-    var camy2 = camera_get_view_y(cam) + camera_get_view_height(cam);
-    
-    if (point_in_rectangle(x, y, camx1, camy1, camx2, camy2)) {
-    	if !collision_line(x, y, obj_player.x, obj_player.y, global.opaque_obstacles, false, undefined) or global.see_all{
-            image_alpha = 1;
-        }
-        else if image_alpha > 0{
-            image_alpha -= 0.01;
-        }
+    if !collision_line(x, y, obj_player.x, obj_player.y, global.opaque_obstacles, false, undefined) or global.see_all{
+        image_alpha = 1;
     }
-    else if (image_alpha != 0){
-    	image_alpha = 0;
+    else if image_alpha > 0{
+        image_alpha -= 0.01;
     }
     if (instance_exists(obj_ai_director)) {
         var dist = 600;
@@ -103,84 +91,11 @@ if hp <= 0 {
     audio_stop_sound(current_sound);
     instance_destroy();
 }
-    
-var tilemap = undefined;
-if layer_exists("obstacles"){
-    tilemap = layer_tilemap_get_id("obstacles");
-}
-
-//wall collisions in case zombie somehow gets stuck in one
-if place_meeting(x, y, tilemap){
-    var current_tile = 0;
-    
-    var _tile = tilemap_get_at_pixel(tilemap, x, y);
-    
-    if (_tile != 0) {
-        current_tile = _tile;
-    }
-    
-    if (current_tile != 0) {
-        var test_x = x;
-        var test_y = y;
-        var radius = 2;
-        var max_radius = 32;
-        var found = false;
-    
-        while (!found && radius < max_radius) {
-            for (var angle = 0; angle < 360; angle += 45) {
-                var check_x = x + lengthdir_x(radius, angle);
-                var check_y = y + lengthdir_y(radius, angle);
-                
-                var _is_empty = true;
-                if (tilemap_get_at_pixel(tilemap, check_x, check_y) != 0) {
-                    _is_empty = false;
-                }
-                
-                if (_is_empty) {
-                    test_x = check_x;
-                    test_y = check_y;
-                    found = true;
-                    break;
-                }
-            }
-            radius += 4;
-        }
-        
-        if (found) {
-            x = test_x;
-            y = test_y;
-        }
-    }
-}
-var cam = view_camera[0];
-    
-var cam_x = camera_get_view_x(cam);
-var cam_y = camera_get_view_y(cam);
 
 var pathfinding_delay_max = 15;
 
 var push_speed = 4;
 
-/* will i ever use this code?????????
-if place_meeting(x, y, obj_player){
-    with (obj_player){
-        if (id != other.id){
-            var dist = point_distance(x, y, other.x, other.y);
-            var min_dist = 12;
-            
-            if (dist < min_dist && dist > 0){
-                var dir = point_direction(x, y, other.x, other.y);
-                var test_x = other.x + lengthdir_x(push_speed, dir);
-                var test_y = other.y + lengthdir_y(push_speed, dir);
-                if !place_meeting(test_x, test_y, global.closed_obstacles){
-                    other.x += lengthdir_x(push_speed, dir);
-                    other.y += lengthdir_y(push_speed, dir);
-                }
-            }
-        }
-    }
-}
-*/
 if place_meeting(x, y, obj_zombie_parent) and !place_meeting(x, y, obj_player){
     if pathfinding_delay <= 0{
         with (obj_zombie_parent){ //maybe it would be better to compile all the zombies you are colliding with instead of running through all of them, but you know what whatever
@@ -353,47 +268,6 @@ if place_meeting(x, y, global.breakable_obstacles){
         }
     }
     if (n_obs != noone) {
-        if (!push_out_of_obstacle) {
-            push_out_of_obstacle = true;
-            m_spd = 0;
-            wander_delay = 0;
-            path_end();
-            var test_x = x;
-            var test_y = y;
-            var prev_x = test_x;
-            var prev_y = test_y;
-            var radius = 2;
-            var max_radius = 32;
-            var found = false;
-            
-            while (!found && radius < max_radius) {
-                for (var angle = 0; angle < 360; angle += 45) {
-                    var check_x = x + lengthdir_x(radius, angle);
-                    var check_y = y + lengthdir_y(radius, angle);
-                    
-                    var _is_empty = true;
-                    if (position_meeting(check_x, check_y, n_obs)) {
-                        _is_empty = false;
-                    }
-                    
-                    if (_is_empty) {
-                        test_x = prev_x;
-                        test_y = prev_y;
-                        found = true;
-                        break;
-                    } else {
-                        prev_x = check_x;
-                        prev_y = check_y;
-                    }
-                }
-                radius += 4;
-            }
-            
-            if (found) {
-                x = test_x;
-                y = test_y;
-            }
-        }
         if (target != noone) {
             if (chase_player and collision_line(x, y, target.x, target.y, global.closed_obstacles, false, true)){
                 breaking_something = true;
@@ -440,6 +314,8 @@ if place_meeting(x, y, global.breakable_obstacles){
                 }
                 m_spd = 0;
                 path_end();
+            } else {
+                breaking_something = false;
             }
         }
     }
@@ -451,3 +327,5 @@ else {
 if (collision_delay > 0) {
 	collision_delay -= 1;
 }
+
+push_out_of_closed();

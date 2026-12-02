@@ -1,10 +1,7 @@
-if (move_tick_delay > 0) {
-	move_tick_delay -= 1;
-} else {
-    tick_move();
-    move_tick_delay = move_tick_delay_max;
-}
+m_spd = base_spd;
 
 footstep_check();
-window_check();
-door_check();
+obstacle_check();
+sprint_check();
+tick_move();
+push_out_of_closed();
