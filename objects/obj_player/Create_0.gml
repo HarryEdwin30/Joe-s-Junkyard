@@ -40,10 +40,6 @@ heal_delay = heal_delay_max;
 
 heal_amount = 2;
 
-step_delay_def = 30;
-step_delay_max = step_delay_def;
-step_delay = step_delay_max;
-
 max_pixels_to_travel = 50;
 pixels_traveled = max_pixels_to_travel;
 

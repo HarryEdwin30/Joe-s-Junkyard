@@ -120,11 +120,9 @@ else {
 
 if is_running = true and stamina > 0{
     m_spd = def_m_spd * 2;
-    step_delay_max = step_delay_def / 2;
 }
 else {
     m_spd = def_m_spd;
-    step_delay_max = step_delay_def;
 }
 
 if (place_meeting(x, y, obj_window)) {

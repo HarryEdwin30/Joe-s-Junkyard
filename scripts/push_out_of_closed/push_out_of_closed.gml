@@ -1,5 +1,4 @@
 function push_out_of_closed(){
-    m_spd = 0;
     path_end();
     var test_x = x;
     var test_y = y;

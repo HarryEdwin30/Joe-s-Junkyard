@@ -4,3 +4,7 @@ if (move_tick_delay > 0) {
     tick_move();
     move_tick_delay = move_tick_delay_max;
 }
+
+footstep_check();
+window_check();
+door_check();

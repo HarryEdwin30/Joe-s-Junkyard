@@ -153,6 +153,7 @@
     {"id":{"name":"footstep","path":"scripts/footstep/footstep.yy",},},
     {"id":{"name":"get_percent","path":"scripts/get_percent/get_percent.yy",},},
     {"id":{"name":"glog","path":"scripts/glog/glog.yy",},},
+    {"id":{"name":"instance_nearest_visible","path":"scripts/instance_nearest_visible/instance_nearest_visible.yy",},},
     {"id":{"name":"iwillfindyouandiwillrapeyou","path":"scripts/iwillfindyouandiwillrapeyou/iwillfindyouandiwillrapeyou.yy",},},
     {"id":{"name":"load_progress","path":"scripts/load_progress/load_progress.yy",},},
     {"id":{"name":"move_to_menu","path":"scripts/move_to_menu/move_to_menu.yy",},},
