@@ -12,6 +12,11 @@ function push_out_of_closed(){
             if (door.open) {
             	commit = false;
             }
+        } else if (place_meeting(x, y, obj_defense)) {
+            var defense = instance_nearest(x, y, obj_defense);
+            if (defense.broken) {
+            	commit = false;
+            }
         } else if (!position_meeting(x, y, obstacles)) { //this is to prevent getting stuck where walls turn
             commit = false;
         }

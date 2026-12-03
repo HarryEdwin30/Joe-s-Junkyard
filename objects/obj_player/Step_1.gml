@@ -3,5 +3,5 @@ if (global.save_game) {
     data.hp = hp;
     data.hungry = hungry;
     
-    global.data[$ key] = data;
+    global.data[$ tag] = data;
 }

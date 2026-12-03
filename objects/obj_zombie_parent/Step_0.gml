@@ -96,25 +96,8 @@ var pathfinding_delay_max = 15;
 
 var push_speed = 4;
 
-if place_meeting(x, y, obj_zombie_parent) and !place_meeting(x, y, obj_player){
-    if pathfinding_delay <= 0{
-        with (obj_zombie_parent){ //maybe it would be better to compile all the zombies you are colliding with instead of running through all of them, but you know what whatever
-            if (id != other.id){
-                var dist = point_distance(x, y, other.x, other.y);
-                var min_dist = 16;
-                
-                if (dist < min_dist && dist > 0){
-                    var dir = point_direction(x, y, other.x, other.y);
-                    var test_x = other.x + lengthdir_x(push_speed, dir);
-                    var test_y = other.y + lengthdir_y(push_speed, dir);
-                    if !place_meeting(test_x, test_y, global.closed_obstacles){
-                        other.x += lengthdir_x(push_speed, dir);
-                        other.y += lengthdir_y(push_speed, dir);
-                    }
-                }
-            }
-        }
-    }
+if (pathfinding_delay <= 0 and !place_meeting(x, y, obj_player)) {
+    push_away(obj_zombie_parent, push_speed);
 }
 
 if stunned > 0{

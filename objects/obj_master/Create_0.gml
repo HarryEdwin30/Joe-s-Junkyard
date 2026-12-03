@@ -116,6 +116,14 @@ enum squad_states {
     follow_leader = 1,
 }
 
+enum weapons {
+    none = 0,
+    revolver = 1,
+    shotgun = 2,
+    rifle = 3,
+    melee = 4
+}
+
 global.name_pool = [
     ["Abe"],
     ["Alice"],

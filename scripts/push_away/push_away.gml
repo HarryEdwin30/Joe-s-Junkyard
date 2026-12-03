@@ -1,4 +1,23 @@
-function push_away(target) {
+function push_away(target, push_speed) {
+    if (place_meeting(x, y, target)) {
+        with (target) {
+            if (id != other.id){
+                var dist = point_distance(x, y, other.x, other.y);
+                var min_dist = 16;
+                
+                if (dist < min_dist && dist > 0){
+                    var dir = point_direction(x, y, other.x, other.y);
+                    var test_x = other.x + lengthdir_x(push_speed, dir);
+                    var test_y = other.y + lengthdir_y(push_speed, dir);
+                    if !place_meeting(test_x, test_y, global.closed_obstacles){
+                        other.x += lengthdir_x(push_speed, dir);
+                        other.y += lengthdir_y(push_speed, dir);
+                    }
+                }
+            }
+        }
+    }
+    /*
     if (place_meeting(x, y, target)) {
         var offset = 1;
         var dirs = [
@@ -30,4 +49,5 @@ function push_away(target) {
             }
         }
     }
+     * */
 }

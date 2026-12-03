@@ -42,6 +42,9 @@ initialize = function(none_size, north_size, south_size) {
         var hp = base_hp;
         var base_spd = 1;
         var base_stamina = 100;
+        var weapon = irandom_range(1, 3);
+        var accuracy = random_range(1, 3);
+        var def_aim_speed = random_range(1, 5);
         
         var survivor = {
             tag: tag,
@@ -54,6 +57,9 @@ initialize = function(none_size, north_size, south_size) {
             hp: hp,
             base_spd: base_spd,
             base_stamina: base_stamina,
+            weapon: weapon,
+            accuracy: accuracy,
+            def_aim_speed: def_aim_speed,
         };
         
         array_push(survivors[team], survivor);

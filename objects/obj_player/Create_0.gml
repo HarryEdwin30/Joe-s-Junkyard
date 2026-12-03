@@ -1,4 +1,4 @@
-key = "player";
+tag = "player_1";
 
 def_m_spd = 1;
 m_spd = 1;
@@ -17,8 +17,8 @@ being_attacked = false;
 
 tilemap = layer_tilemap_get_id("obstacles");
 
-if (struct_exists(global.data, key)) {
-	data = global.data[$ key];
+if (struct_exists(global.data, tag)) {
+	data = global.data[$ tag];
 }
 else {
 	data = {

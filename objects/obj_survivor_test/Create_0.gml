@@ -133,7 +133,7 @@ gun_y_distance_from_player = 3;
 gun_start_x = x + gun_x_distance_from_player;
 gun_start_y = y + gun_y_distance_from_player;
 
-shoot = function(sound, damage, weapon_accuracy){ //wow this is my first time defining a function. I swear to god i've done this before in other languages but i fucking forgot they existed in gml
+shoot = function(sound, damage, weapon_accuracy){
     draw_bullet = true;
     audio_play_sound_at(sound, x, y, 0, 160, 1000, 1, false, 0);
     if (instance_exists(obj_zombie_parent)) {

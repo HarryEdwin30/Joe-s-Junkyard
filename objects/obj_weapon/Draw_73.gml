@@ -1,4 +1,14 @@
 if !instance_exists(obj_player) or global.pause exit;
+    
+if (array_length(bullet_points) > 0) {
+    for (var i = 0; i < array_length(bullet_points); i++) {
+    	var end_x = bullet_points[i].px; //yes this is relatively new so that's why this is the only thing in here i did relatively well
+        var end_y = bullet_points[i].py;
+        
+        draw_line_colour(gun_start_x, gun_start_y, end_x, end_y, c_yellow, c_yellow);
+    }
+    bullet_points = [];
+}
 
 draw_set_colour(c_red);
 var weapon_to_draw = undefined;
@@ -39,16 +49,6 @@ if weapon_type != 0 and weapon_type != 4{
 
 if weapon_type = 4{
     draw_sprite_ext(weapon_to_draw, -1, gun_start_x, gun_start_y, image_x_scale, 1, 0, c_white, 1);
-}
-
-if (array_length(bullet_points) > 0) {
-    for (var i = 0; i < array_length(bullet_points); i++) {
-    	var end_x = bullet_points[i].px; //yes this is relatively new so that's why this is the only thing in here i did relatively well
-        var end_y = bullet_points[i].py;
-        
-        draw_line_colour(gun_start_x, gun_start_y, end_x, end_y, c_yellow, c_yellow);
-    }
-    bullet_points = [];
 }
 
 if ham_draw_target = true and obj_player.can_move = true{
