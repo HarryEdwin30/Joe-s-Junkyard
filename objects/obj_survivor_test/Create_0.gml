@@ -37,7 +37,6 @@ pathfind_delay_max = pathfind_delay_max_def;
 pathfind_delay = 0;
 
 dr = 640; //detection range
-mdr = 100; //medium detection range
 cdr = 32; //close detection range
 
 show_average_zombies = false;

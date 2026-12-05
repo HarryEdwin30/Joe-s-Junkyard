@@ -83,6 +83,7 @@
     {"id":{"name":"backpackfont2","path":"fonts/backpackfont2/backpackfont2.yy",},},
     {"id":{"name":"day_message_font","path":"fonts/day_message_font/day_message_font.yy",},},
     {"id":{"name":"fancyfont","path":"fonts/fancyfont/fancyfont.yy",},},
+    {"id":{"name":"smallfontfornames","path":"fonts/smallfontfornames/smallfontfornames.yy",},},
     {"id":{"name":"obj_ai_director","path":"objects/obj_ai_director/obj_ai_director.yy",},},
     {"id":{"name":"obj_ammo_depot","path":"objects/obj_ammo_depot/obj_ammo_depot.yy",},},
     {"id":{"name":"obj_backpack","path":"objects/obj_backpack/obj_backpack.yy",},},

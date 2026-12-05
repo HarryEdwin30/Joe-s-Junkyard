@@ -1,46 +1,17 @@
-if (array_length(bullet_points) > 0) {
-    for (var i = 0; i < array_length(bullet_points); i++) {
-    	var end_x = bullet_points[i].x;
-        var end_y = bullet_points[i].y;
-        
-        draw_line_colour(gun_start_x, gun_start_y, end_x, end_y, c_yellow, c_yellow);
-    }
-    bullet_points = [];
-}
-var weapon_to_draw = undefined;
-var weapon_rotation = point_direction(x + 5, y, pointer_x, pointer_y);
-var image_x_scale = 1;
-var image_y_scale = 1;
-
-if image_xscale = -1{
-    gun_x_distance_from_player = 8;
-    image_x_scale = 1;
-}
-else{
-    gun_x_distance_from_player = -8;
-    image_x_scale = -1;
+if (draw_name) {
+	draw_set_colour(c_red);
+    draw_set_font(smallfontfornames);
+    var str_width = string_width(name);
+    var xx = x - (str_width / 2);
+    var yy = y - 24;
+    draw_text(xx, yy, name);
 }
 
-if weapon_rotation < 270{
-    image_y_scale = -1;
-}
-    
-if weapon_rotation < 90{
-    image_y_scale = 1;
-}
-    
-if (!weapon = 0) {
-    if weapon = 1 weapon_to_draw = spr_rev;
-        
-    if weapon = 2 weapon_to_draw = spr_sho;
-        
-    if weapon = 3 weapon_to_draw = spr_rif;
-        
-    if weapon = 4 weapon_to_draw = spr_ham;
-    
-    if weapon != 0 and weapon != 4{
-        gun_start_x = x + gun_x_distance_from_player;
-        gun_start_y = y + gun_y_distance_from_player;
-        draw_sprite_ext(weapon_to_draw, -1, gun_start_x, gun_start_y, 1, image_y_scale, weapon_rotation, c_white, 1);
-    }
+if (draw_outline) {
+	var x1 = x - 8;
+    var y1 = y - 8;
+    var x2 = x1 + 16;
+    var y2 = y1 + 16;
+    draw_set_colour(c_red);
+    draw_rectangle(x1, y1, x2, y2, true);
 }

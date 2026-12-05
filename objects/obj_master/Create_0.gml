@@ -102,7 +102,8 @@ global.zombies = 0;
 enum teams {
     none = 0,
     north = 1,
-    south = 2
+    south = 2,
+    player = 3
 }
 
 enum genders {
@@ -122,6 +123,14 @@ enum weapons {
     shotgun = 2,
     rifle = 3,
     melee = 4
+}
+
+enum relations {
+    neutral = 0,
+    like = 50,
+    dislike = -50,
+    love = 100,
+    hate = -100
 }
 
 global.name_pool = [

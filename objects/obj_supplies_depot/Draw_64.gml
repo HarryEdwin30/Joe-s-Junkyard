@@ -1,3 +1,5 @@
+draw_set_font(fancyfont);
+
 var heading_str = "Junkyard Stats:"
 var bs_str = "Beef Stew: " + string(bs);
 var scrap_str = "Scrap: " + string(scrap);
@@ -27,8 +29,6 @@ draw_set_colour(c_black);
 draw_rectangle(x1, y1, x2, y2, false);
 draw_set_colour(c_red);
 draw_rectangle(x1, y1, x2, y2, true);
-
-draw_set_font(fancyfont);
 
 var str0_x = gui_x + 1;
 var str0_y = gui_y;

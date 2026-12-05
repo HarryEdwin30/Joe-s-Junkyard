@@ -26,3 +26,7 @@ var survivor = {
 };
 
 array_push(obj_survivor_master.survivors[team], survivor);
+
+if (variable_instance_exists(id, "path") && path_exists(path)) {
+    path_delete(path);
+}

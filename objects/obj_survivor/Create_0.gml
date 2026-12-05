@@ -1,6 +1,12 @@
 sprite_index = sprite;
 mask_index = sprite_index;
 
+draw_gui = false;
+draw_name = false;
+draw_outline = false;
+can_move = true;
+gui_message = undefined;
+
 if (squad != undefined) {
     if (tag == squad.leader_tag) {
     	squad.leader = id;
@@ -9,6 +15,11 @@ if (squad != undefined) {
 
 move_tick_delay_max = 15;
 move_tick_delay = 0;
+
+weapon = weapons.none;
+
+max_holster_cooldown = 300;
+holster_cooldown = 0;
 
 pointer_x = x;
 pointer_y = y;
@@ -258,8 +269,10 @@ weapon_check = function() {
     
     var target = instance_nearest_visible(x, y, obj_zombie_parent);
     if (target != noone) {
+        weapon = owned_weapon;
+        holster_cooldown = max_holster_cooldown;
         var dist = point_distance(x, y, target.x, target.y);
-        var dr = 220;
+        var dr = 250;
         if (dist < dr and !collision_line(x, y, target.x, target.y, global.opaque_obstacles, false, true) and !place_meeting(x, y, obj_zombie_parent)) {
             var dir = point_direction(x, y, target.x, target.y);
             var dx = x + lengthdir_x(dist, dir);
@@ -378,6 +391,25 @@ weapon_check = function() {
                     }
                     break;
             }
+        }
+    } else {
+        switch (owned_weapon) {
+        	case weapons.revolver:
+                if (rev_bullets_left < rev_max_bullets) {
+                	rev_reloading = true;
+                }
+                break;
+            case weapons.shotgun:
+                if (sho_bullets_left < sho_max_bullets) {
+                	sho_reloading = true;
+                }
+                break;
+        }
+        if (holster_cooldown > 0) {
+        	holster_cooldown -= 1;
+        } else if (weapon != weapons.none) {
+            weapon = weapons.none;
+            audio_play_sound_at(holster, x, y, 0, 100, 200, 1, false, 0);
         }
     }
 }
@@ -644,7 +676,7 @@ tick_move = function() {
         	var nearest_zombie = instance_nearest_visible(x, y, obj_zombie_parent);
             if (nearest_zombie != noone) {
                 var z_dist = point_distance(x, y, nearest_zombie.x, nearest_zombie.y);
-                var min_dist = 32;
+                var min_dist = 64;
                 if (z_dist < min_dist) {
                 	zombie_too_close = true;
                 }
