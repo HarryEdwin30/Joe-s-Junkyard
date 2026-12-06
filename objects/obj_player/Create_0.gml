@@ -1,4 +1,4 @@
-tag = "player_1";
+tag = "player";
 
 def_m_spd = 1;
 m_spd = 1;
@@ -19,21 +19,27 @@ tilemap = layer_tilemap_get_id("obstacles");
 
 if (struct_exists(global.data, tag)) {
 	data = global.data[$ tag];
-}
-else {
+} else {
+    var squad_struct = {
+        leader: id,
+        leader_tag: tag,
+        state: squad_states.follow_leader,
+    }
 	data = {
         infected: false,
         hp: max_hp,
-        hungry: false
+        hungry: false,
+        squad: squad_struct,
     }
 }
 
 infected = data.infected;
 hp = data.hp;
 hungry = data.hungry;
+squad = data.squad;
+
 last_hp = hp;
 
-squad = [];
 squad_max_size = 3;
 
 heal_delay_max = 240;

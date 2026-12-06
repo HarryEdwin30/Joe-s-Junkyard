@@ -9,23 +9,7 @@ if (squad != undefined) {
     }
 }
 
-var survivor = {
-    tag: tag,
-    team: team,
-    gender: gender,
-    name: name,
-    sprite: sprite,
-    squad: undefined,
-    base_hp: base_hp,
-    hp: hp,
-    base_spd: base_spd,
-    base_stamina: base_stamina,
-    weapon: weapon,
-    accuracy: accuracy,
-    def_aim_speed: def_aim_speed,
-};
-
-array_push(obj_survivor_master.survivors[team], survivor);
+update_data_struct();
 
 if (variable_instance_exists(id, "path") && path_exists(path)) {
     path_delete(path);

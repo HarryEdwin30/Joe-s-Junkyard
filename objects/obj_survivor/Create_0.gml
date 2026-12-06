@@ -7,10 +7,32 @@ draw_outline = false;
 can_move = true;
 gui_message = undefined;
 
+gui_x = 240;
+gui_y = 240;
+
 if (squad != undefined) {
     if (tag == squad.leader_tag) {
     	squad.leader = id;
     }
+}
+
+update_data_struct = function() {
+    var survivor = {
+        tag: tag,
+        team: team,
+        gender: gender,
+        name: name,
+        sprite: sprite,
+        squad: undefined,
+        base_hp: base_hp,
+        hp: hp,
+        base_spd: base_spd,
+        base_stamina: base_stamina,
+        weapon: weapon,
+        accuracy: accuracy,
+        def_aim_speed: def_aim_speed,
+    };
+    array_push(obj_survivor_master.survivors[team], survivor);
 }
 
 move_tick_delay_max = 15;
@@ -159,6 +181,8 @@ shoot = function(px, py, damage, penetration){
             } else if (human.tag == obj_player.tag) {
                 if (global.godmode) {
                 	valid = false;
+                } else if (team == teams.player) {
+                    valid = false;
                 }
             } else if (team != teams.none) {
                 var teammates = obj_survivor_master.survivors[team];
@@ -645,9 +669,12 @@ flee = function() {
 }
 
 follow_leader = function() {
-    var max_dist = 128;
+    var max_dist = 80;
     var leader_dist = point_distance(x, y, squad.leader.x, squad.leader.y);
     if (leader_dist > max_dist) {
+        if (leader_dist > 128) {
+        	sprint = true;
+        }
         for (var i = 0; i < 1000; i++) {
             var min_x = squad.leader.x - max_dist;
             var max_x = squad.leader.x + max_dist;
@@ -676,7 +703,7 @@ tick_move = function() {
         	var nearest_zombie = instance_nearest_visible(x, y, obj_zombie_parent);
             if (nearest_zombie != noone) {
                 var z_dist = point_distance(x, y, nearest_zombie.x, nearest_zombie.y);
-                var min_dist = 64;
+                var min_dist = 128;
                 if (z_dist < min_dist) {
                 	zombie_too_close = true;
                 }
@@ -698,5 +725,21 @@ tick_move = function() {
                 }
             }
         }
+    }
+}
+
+switch_to_player_team = function() { //because of the way i structured this whole thing this is a lot stupider than it should be
+    if (squad != obj_player.squad) {
+        squad = obj_player.squad;
+        team = teams.player;
+        var team_array = obj_survivor_master.survivors[team];
+        for (var i = 0; i < array_length(team_array); i++) {
+        	var member = team_array[i];
+            if (member.tag == tag) {
+            	array_delete(team_array, i, 1);
+            }
+        }
+        update_data_struct();
+        //add logic that removes them from their current squad
     }
 }
