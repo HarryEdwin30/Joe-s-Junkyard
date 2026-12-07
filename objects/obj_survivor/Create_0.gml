@@ -1,5 +1,14 @@
+if (team == teams.player) {
+	squad = obj_player.squad;
+}
+
 sprite_index = sprite;
 mask_index = sprite_index;
+
+emitter = audio_emitter_create();
+audio_emitter_falloff(emitter, 150, 300, 1);
+
+dead = false;
 
 draw_gui = false;
 draw_name = false;
@@ -13,6 +22,13 @@ gui_y = 240;
 if (squad != undefined) {
     if (tag == squad.leader_tag) {
     	squad.leader = id;
+    }
+}
+
+health_check = function() {
+    if (hp <= 0) {
+    	dead = true;
+        instance_destroy();
     }
 }
 
@@ -35,7 +51,7 @@ update_data_struct = function() {
     array_push(obj_survivor_master.survivors[team], survivor);
 }
 
-move_tick_delay_max = 15;
+move_tick_delay_max = 30;
 move_tick_delay = 0;
 
 weapon = weapons.none;
@@ -89,7 +105,7 @@ sho_damage = 75; //(per pellet)
 sho_reload_delay_left = 0;
 sho_penetration = 3;
 
-rif_max_total_mags = 3;
+rif_max_total_mags = infinity;
 rif_max_bullets = 30;
 
 rif_accuracy = 20;
@@ -134,6 +150,7 @@ shoot = function(px, py, damage, penetration){
     var bmax_dist = point_distance(tx, ty, px, py);
     var btdist = 0;
     var penetrations = 0;
+    var penetrated = [];
     while (btdist < bmax_dist) {
         tx += dx;
         ty += dy;
@@ -164,41 +181,49 @@ shoot = function(px, py, damage, penetration){
                 var bzombie = noone;
                 bzombie = instance_position(tx, ty, obj_zombie_parent);
                 if (bzombie != noone) {
-                    var sound_to_play = choose(bulletimpact1, bulletimpact2, bulletimpact3, bulletimpact4);
-                    deal_damage(damage, sound_to_play, bzombie, bzombie.x, bzombie.y);
-                    penetrations += 1;
-                    if (penetrations >= penetration) {
-                    	break;
+                    if (!array_contains(penetrated, bzombie)) {
+                        var sound_to_play = choose(bulletimpact1, bulletimpact2, bulletimpact3, bulletimpact4);
+                        deal_damage(damage, sound_to_play, bzombie, bzombie.x, bzombie.y);
+                        penetrations += 1;
+                        if (penetrations >= penetration) {
+                        	break;
+                        }
+                        array_push(penetrated, bzombie);
                     }
                 }
             };
         }
         if (position_meeting(tx, ty, obj_human_parent)) {
         	var human = instance_position(tx, ty, obj_human_parent);
-            var valid = true;
-            if (human.tag == tag) {
-                valid = false;
-            } else if (human.tag == obj_player.tag) {
-                if (global.godmode) {
-                	valid = false;
-                } else if (team == teams.player) {
-                    valid = false;
-                }
-            } else if (team != teams.none) {
-                var teammates = obj_survivor_master.survivors[team];
-                for (var i = 0; i < array_length(teammates); i++) {
-                	if (human.tag == teammates[i].tag) {
-                    	valid = false;
-                        break;
+            if (human != noone) {
+                if (!array_contains(penetrated, human)) {
+                    var valid = true;
+                    if (human.tag == tag) {
+                        valid = false;
+                    } else if (human.tag == obj_player.tag) {
+                        if (global.godmode) {
+                        	valid = false;
+                        } else if (team == teams.player) {
+                            valid = false;
+                        }
+                    } else if (team != teams.none) {
+                        var teammates = obj_survivor_master.survivors[team];
+                        for (var i = 0; i < array_length(teammates); i++) {
+                        	if (human.tag == teammates[i].tag) {
+                            	valid = false;
+                                break;
+                            }
+                        }
                     }
-                }
-            }
-            if (valid) {
-            	var sound_to_play = choose(bulletimpact1, bulletimpact2, bulletimpact3, bulletimpact4);
-                deal_damage(damage, sound_to_play, human, human.x, human.y);
-                penetrations += 1;
-                if (penetrations >= penetration) {
-                    break;
+                    if (valid) {
+                    	var sound_to_play = choose(bulletimpact1, bulletimpact2, bulletimpact3, bulletimpact4);
+                        deal_damage(damage, sound_to_play, human, human.x, human.y);
+                        penetrations += 1;
+                        if (penetrations >= penetration) {
+                            break;
+                        }
+                        array_push(penetrated, human);
+                    }
                 }
             }
         }
@@ -288,16 +313,31 @@ weapon_check = function() {
     }
     if (rif_bullets <= 0 and !rif_reloading and rif_total_mags > 0) {
         rif_reloading = true;
-        reload_sound = audio_play_sound_at(rif_reload1, x, y, 0, 160, 320, 1, false, 0);
+        reload_sound = audio_play_sound_on(emitter, rif_reload1, false, 0);
     }
     
     var target = instance_nearest_visible(x, y, obj_zombie_parent);
     if (target != noone) {
-        weapon = owned_weapon;
+        if (weapon != owned_weapon) {
+        	weapon = owned_weapon;
+            var sound = undefined;
+            switch (owned_weapon) {
+                case weapons.revolver:
+                    sound = revolverdraw;
+                    break;
+                case weapons.shotgun:
+                    sound = sho_draw;
+                    break;
+                case weapons.rifle:
+                    sound = rifledraw;
+                    break;
+            }
+            audio_play_sound_at(sound, x, y, 0, 100, 200, 1, false, 0);
+        }
         holster_cooldown = max_holster_cooldown;
         var dist = point_distance(x, y, target.x, target.y);
         var dr = 250;
-        if (dist < dr and !collision_line(x, y, target.x, target.y, global.opaque_obstacles, false, true) and !place_meeting(x, y, obj_zombie_parent)) {
+        if (dist < dr and !collision_line(x, y, target.x, target.y, global.opaque_obstacles, false, true)) {
             var dir = point_direction(x, y, target.x, target.y);
             var dx = x + lengthdir_x(dist, dir);
             var dy = y + lengthdir_y(dist, dir);
@@ -387,7 +427,7 @@ weapon_check = function() {
                                     var end_y_max = pointer_y + (accuracy * point_distance(x, y, pointer_x, pointer_y) / d);
                                     var point_x = irandom_range(end_x_min, end_x_max);
                                     var point_y = irandom_range(end_y_min, end_y_max);
-                                    shoot(point_x, point_y, rev_damage, rev_penetration);
+                                    shoot(point_x, point_y, rif_damage, rif_penetration);
                                 }
                                 else {
                                     rif_shoot_delay = irandom_range(rif_shoot_delay_min, rif_shoot_delay_max);
@@ -408,7 +448,7 @@ weapon_check = function() {
                                 var end_y_max = pointer_y + (accuracy * point_distance(x, y, pointer_x, pointer_y) / d);
                                 var point_x = irandom_range(end_x_min, end_x_max);
                                 var point_y = irandom_range(end_y_min, end_y_max);
-                                shoot(point_x, point_y, rev_damage, rev_penetration);
+                                shoot(point_x, point_y, rif_damage, rif_penetration);
                                 rif_bullets -= 1;
                             }
                         }
@@ -461,6 +501,13 @@ sprint_check = function() {
     }
 }
 
+zombie_touchy_me_check = function() {
+    if (place_meeting(x, y, obj_zombie_parent)) {
+    	m_spd /= 2;
+        path_end();
+    }
+}
+
 max_pixels_to_travel = 50;
 pixels_traveled = max_pixels_to_travel;
 last_x = x;
@@ -503,18 +550,22 @@ obstacle_check = function() {
             }
         }
     }
-    if (target_door == noone) {
-    	if (place_meeting(x, y, obj_door)) {
-        	target_door = instance_nearest(x, y, obj_door);
-            if (!target_door.open) {
-            	door_open(target_door);
-            }
+    if (place_meeting(x, y, obj_door)) {
+    	var door = instance_nearest(x, y, obj_door);
+        if (!door.open) {
+        	door_open(door);
         }
-    } else {
+        if (target_door == noone) {
+            target_door = door;
+        }
+    }
+    if (target_door != noone) {
         var dist = point_distance(x, y, target_door.cx, target_door.cy);
         var max_dist = 32;
         if (dist > max_dist) {
-        	door_open(target_door);
+            if (target_door.open) {
+            	door_open(target_door);
+            }
             target_door = noone;
         }
     }
@@ -619,6 +670,11 @@ flee = function() {
                     if (window.boards) {
                     	kill_dir = true;
                     }
+                } else if (place_meeting(dirs[d].tx, dirs[d].ty, obj_defense)) {
+                    var defense = instance_place(dirs[d].tx, dirs[d].ty, obj_defense);
+                    if (!obj_defense.broken) {
+                    	kill_dir = true;
+                    }
                 }
                 if (kill_dir) {
                     var end_x = dirs[d].tx - dirs[d].dx;
@@ -696,6 +752,7 @@ tick_move = function() {
     if (move_tick_delay > 0) {
     	move_tick_delay -= 1;
     } else {
+        push_away(obj_human_parent, 6);
         sprint = false; //couldn't think of anywhere else to reset sprint
         move_tick_delay = move_tick_delay_max;
         var zombie_too_close = false;
@@ -737,9 +794,9 @@ switch_to_player_team = function() { //because of the way i structured this whol
         	var member = team_array[i];
             if (member.tag == tag) {
             	array_delete(team_array, i, 1);
+                break;
             }
         }
         update_data_struct();
-        //add logic that removes them from their current squad
     }
 }

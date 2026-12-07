@@ -20,23 +20,22 @@ tilemap = layer_tilemap_get_id("obstacles");
 if (struct_exists(global.data, tag)) {
 	data = global.data[$ tag];
 } else {
-    var squad_struct = {
-        leader: id,
-        leader_tag: tag,
-        state: squad_states.follow_leader,
-    }
 	data = {
         infected: false,
         hp: max_hp,
         hungry: false,
-        squad: squad_struct,
     }
 }
 
 infected = data.infected;
 hp = data.hp;
 hungry = data.hungry;
-squad = data.squad;
+
+squad = {
+    leader: id,
+    leader_tag: tag,
+    state: squad_states.follow_leader,
+}
 
 last_hp = hp;
 

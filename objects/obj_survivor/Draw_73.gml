@@ -15,3 +15,7 @@ if (draw_outline) {
     draw_set_colour(c_red);
     draw_rectangle(x1, y1, x2, y2, true);
 }
+
+/*
+draw_set_colour(c_red);
+draw_circle(pointer_x, pointer_y, 5, false);

@@ -94,7 +94,7 @@ initialize = function(none_size, north_size, south_size) {
         var base_stamina = 100;
         var owned_weapon = irandom_range(1, 3);
         var accuracy = random_range(1, 3);
-        var def_aim_speed = random_range(1, 5);
+        var def_aim_speed = random_range(0.5, 1.5);
         var team_relationship = irandom_range(-150, 150);
         
         var survivor = {
@@ -153,12 +153,11 @@ function summon_squad(x, y, team, number_of_members) {
             array_delete(survivors[team], 0, 1);
         }
         
-        var leader_tag = arv(members).tag;
+        var leader_tag = undefined;
         var leader = noone;
         var state = squad_states.follow_leader;
         
         var squad = {
-            members: members,
             leader_tag: leader_tag,
             leader: leader,
             state: state,
