@@ -44,11 +44,14 @@ update_data_struct = function() {
         hp: hp,
         base_spd: base_spd,
         base_stamina: base_stamina,
-        weapon: weapon,
+        owned_weapon: owned_weapon,
         accuracy: accuracy,
         def_aim_speed: def_aim_speed,
+        team_relationship: team_relationship,
     };
     array_push(obj_survivor_master.survivors[team], survivor);
+    show_debug_message("SHIT STARTS HERE");
+    show_debug_message(obj_survivor_master.survivors[team]);
 }
 
 move_tick_delay_max = 30;
@@ -797,6 +800,28 @@ switch_to_player_team = function() { //because of the way i structured this whol
                 break;
             }
         }
-        update_data_struct();
+    }
+}
+
+gui_check = function() {
+    draw_outline = false;
+    draw_name = false;
+    if (position_meeting(mouse_x, mouse_y, id)) {
+        draw_name = true;
+    	var dist = point_distance(x, y, obj_player.x, obj_player.y);
+        if (dist < 128) {
+            if (!collision_line(x, y, obj_player.x, obj_player.y, global.closed_obstacles, true, true)) {
+            	draw_outline = true;
+                if (mouse_check_button_pressed(mb_right)) {
+                	if (!global.menu) {
+                    	draw_gui = true;
+                        global.menu = true;
+                        obj_player.can_move = false;
+                        can_move = false;
+                        path_end();
+                    }
+                }
+            }
+        }
     }
 }

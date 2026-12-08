@@ -130,7 +130,6 @@ function summon_survivor(x, y, team) { //this needs work
         }
         instance_create_layer(x, y, ml, obj_survivor, survivor);
         var index = array_get_index(survivors, survivor);
-        array_delete(survivors[rteam], index, 1);
     }
 }
 
@@ -179,6 +178,25 @@ function summon_squad(x, y, team, number_of_members) {
             }
         }
     }
+}
+
+summoned_squad = false;
+function summon_player_squad(x, y) {
+    var ml = layer_get_id("mainlayer");
+    var max_dist = 64;
+    for (var i = 0; i < array_length(survivors[teams.player]); i++) {
+    	for (var j = 0; j < 1000; j++) {
+            var spawn_x = irandom_range(x - max_dist, x + max_dist);
+            var spawn_y = irandom_range(y - max_dist, y + max_dist);
+            if (!position_meeting(spawn_x, spawn_y, global.closed_obstacles)) {
+                var struct = survivors[teams.player][i];
+                instance_create_layer(spawn_x, spawn_y, ml, obj_survivor, struct);
+                show_debug_message(struct);
+                break;
+            }
+        }
+    }
+    survivors[teams.player] = [];
 }
 
 if (!initialized) {

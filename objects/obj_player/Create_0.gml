@@ -39,8 +39,6 @@ squad = {
 
 last_hp = hp;
 
-squad_max_size = 3;
-
 heal_delay_max = 240;
 heal_delay = heal_delay_max;
 

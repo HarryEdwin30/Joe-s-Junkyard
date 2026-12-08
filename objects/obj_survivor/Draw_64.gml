@@ -34,12 +34,22 @@ if (draw_gui) {
     var name_y = gui_y;
     draw_text(name_x, name_y, name);
     
+    //healthbar
+    
+    var hb0x1 = gui_x + 3;
+    var hb0y1 = gui_y + 30;
+    var hb0x2 = hb0x1 + 75;
+    var hb0y2 = hb0y1 + 15;
+    
+    var hp_hb = (hp / base_hp) * 100;
+    draw_healthbar(hb0x1, hb0y1, hb0x2, hb0y2, hp_hb, c_red, c_lime, c_lime, 0, true, true);
+    
     //ask to join squad button
     
     var b0str = "Ask to join squad";
     
     var b0x1 = gui_x + 3;
-    var b0y1 = gui_y + 30;
+    var b0y1 = gui_y + 60;
     var b0x2 = b0x1 + 103;
     var b0y2 = b0y1 + 24;
     
