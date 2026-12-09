@@ -2,6 +2,19 @@ if (team == teams.player) {
 	squad = obj_player.squad;
 }
 
+base_player_relation = relations.neutral;
+player_relation = base_player_relation;
+
+set_player_relations = function() {
+    var relation = base_player_relation
+    if (team == teams.north) {
+    	relation += obj_survivor_master.north_relations;
+    } else if (team == teams.south) {
+    	relation += obj_survivor_master.south_relations;
+    }
+    player_relation = relation;
+}
+
 sprite_index = sprite;
 mask_index = sprite_index;
 
@@ -69,8 +82,8 @@ bullet_points = [];
 
 reload_sound = undefined;
 
-rev_shoot_delay_max = 30;
-rev_shoot_delay_min = 5;
+rev_shoot_delay_max = 50;
+rev_shoot_delay_min = 15;
 rev_shoot_delay = 0;
 rev_penetration = 0;
 
@@ -98,7 +111,7 @@ sho_bullets_left = sho_max_bullets;
 sho_can_shoot = true;
 max_pellets = 8;
 pellets_shot = 0;
-sho_shoot_delay_max = 100;
+sho_shoot_delay_max = 70;
 sho_shoot_delay_min = 60;
 sho_shoot_delay = 0;
 sho_reloading = false;
@@ -118,8 +131,8 @@ rif_total_mags = rif_max_total_mags;
 rif_bullets = rif_max_bullets;
 
 rif_can_shoot = true;
-rif_shoot_delay_max = 60;
-rif_shoot_delay_min = 10;
+rif_shoot_delay_max = 20;
+rif_shoot_delay_min = 5;
 rif_shoot_delay = 0;
 rif_burst_delay = 0;
 rif_damage = 50;
@@ -235,6 +248,69 @@ shoot = function(px, py, damage, penetration){
     array_push(bullet_points, bullet_pos);
 }
 
+function nearest_visible_human_enemy(){
+    var nearest = {
+        dist: undefined,
+        object: noone,
+    };
+    with (obj_human_parent) {
+        if (id == other.id) {
+        	continue;
+        }
+        if (nearest.object == noone) {
+            var vis = !collision_line(other.x, other.y, x, y, global.closed_obstacles, true, true);
+            if (vis) {
+                if (object_index == obj_player) {
+                    if (other.player_relation < relations.dislike) {
+                        nearest.dist = point_distance(other.x, other.y, x, y);
+                        nearest.object = id;
+                    }
+                } else if (team != other.team) {
+                    nearest.dist = point_distance(other.x, other.y, x, y);
+                    nearest.object = id;
+                }
+            }
+            continue;
+        }
+    	var dist = point_distance(other.x, other.y, x, y);
+        if (dist < nearest.dist) {
+            var vis = !collision_line(other.x, other.y, x, y, global.closed_obstacles, true, true);
+            if (vis) {
+                if (object_index == obj_player) {
+                    if (other.player_relation < relations.dislike) {
+                        nearest.dist = point_distance(other.x, other.y, x, y);
+                        nearest.object = id;
+                    }
+                } else if (team != other.team) {
+                    nearest.dist = point_distance(other.x, other.y, x, y);
+                    nearest.object = id;
+                }
+            }
+        }
+    }
+    return nearest.object;
+}
+
+get_a_target = function() {
+    var closest = noone;
+    var human = nearest_visible_human_enemy();
+    var zombie = instance_nearest_visible(x, y, obj_zombie_parent);
+    var hdist = infinity;
+    var zdist = infinity;
+    if (human != noone) {
+    	hdist = point_distance(x, y, human.x, human.y);
+    }
+    if (zombie != noone) {
+    	zdist = point_distance(x, y, zombie.x, zombie.y);
+    }
+    if (hdist < zdist) {
+    	closest = human;
+    } else if (zdist < hdist) {
+    	closest = zombie;
+    }
+    return closest;
+}
+
 weapon_check = function() {
 	if (rev_reloading) {
         if weapon != 1{
@@ -319,7 +395,7 @@ weapon_check = function() {
         reload_sound = audio_play_sound_on(emitter, rif_reload1, false, 0);
     }
     
-    var target = instance_nearest_visible(x, y, obj_zombie_parent);
+    var target = get_a_target();
     if (target != noone) {
         if (weapon != owned_weapon) {
         	weapon = owned_weapon;
@@ -340,89 +416,123 @@ weapon_check = function() {
         holster_cooldown = max_holster_cooldown;
         var dist = point_distance(x, y, target.x, target.y);
         var dr = 250;
-        if (dist < dr and !collision_line(x, y, target.x, target.y, global.opaque_obstacles, false, true)) {
-            var dir = point_direction(x, y, target.x, target.y);
-            var dx = x + lengthdir_x(dist, dir);
-            var dy = y + lengthdir_y(dist, dir);
-            
-            var dist_left = point_distance(pointer_x, pointer_y, target.x, target.y);
-            var pdist = (dist_left / dist) * 10;
-            var aim_speed = def_aim_speed * pdist;
-            
-            if (pointer_x < dx) {
-                pointer_x += aim_speed;
-            }
-            else if (pointer_x > dx) {
-                pointer_x -= aim_speed;
-            }
-            if (pointer_y < dy) {
-                pointer_y += aim_speed;
-            }
-            else if (pointer_y > dy) {
-                pointer_y -= aim_speed;
-            }
-            
-            switch (weapon) {
-            	case weapons.revolver:
-                    if (rev_shoot_delay > 0) {
-                        rev_shoot_delay -= 1;
-                    }
-                    else {
-                        rev_shoot_delay = irandom_range(rev_shoot_delay_min, rev_shoot_delay_max);
-                        if (rev_bullets_left > 0 and !rev_reloading and collision_line(x, y, pointer_x, pointer_y, target, false, true)) {
-                            audio_play_sound_at(rev_gunshot1, x, y, 0, 160, 1000, 1, false, 0);
-                            var d = rev_accuracy;
-                            var end_x_min = pointer_x - (accuracy * point_distance(x, y, pointer_x, pointer_y) / d);
-                            var end_y_min = pointer_y - (accuracy * point_distance(x, y, pointer_x, pointer_y) / d);
-                            var end_x_max = pointer_x + (accuracy * point_distance(x, y, pointer_x, pointer_y) / d);
-                            var end_y_max = pointer_y + (accuracy * point_distance(x, y, pointer_x, pointer_y) / d);
-                            var point_x = irandom_range(end_x_min, end_x_max);
-                            var point_y = irandom_range(end_y_min, end_y_max);
-                            shoot(point_x, point_y, rev_damage, rev_penetration);
-                            rev_bullets_left -= 1;
+        if (dist < dr) {
+            if (!collision_line(x, y, target.x, target.y, global.opaque_obstacles, false, true)) {
+                var pointer_dist = point_distance(target.x, target.y, pointer_x, pointer_y);
+                var pointer_min_dist = 32;
+                var dir = point_direction(x, y, target.x, target.y);
+                var dx = x + lengthdir_x(dist, dir);
+                var dy = y + lengthdir_y(dist, dir);
+                
+                var dist_left = point_distance(pointer_x, pointer_y, target.x, target.y);
+                var pdist = (dist_left / dist) * 10;
+                var aim_speed = def_aim_speed * pdist;
+                
+                //had to add these constraints otherwise shit would just start falling out of the butt, no warning
+                var max_aim_speed = 50;
+                var min_aim_speed = 5;
+                
+                if (aim_speed > max_aim_speed) {
+                	aim_speed = max_aim_speed;
+                } else if (aim_speed < min_aim_speed) {
+                	aim_speed = min_aim_speed;
+                }
+                
+                if (pointer_x < dx) {
+                    pointer_x += aim_speed;
+                }
+                else if (pointer_x > dx) {
+                    pointer_x -= aim_speed;
+                }
+                if (pointer_y < dy) {
+                    pointer_y += aim_speed;
+                }
+                else if (pointer_y > dy) {
+                    pointer_y -= aim_speed;
+                }
+                
+                switch (weapon) {
+                	case weapons.revolver:
+                        if (rev_shoot_delay > 0) {
+                            rev_shoot_delay -= 1;
                         }
-                    }
-                    break;
-                case weapons.shotgun:
-                    if (sho_shoot_delay > 0) {
-                        sho_shoot_delay -= 1;
-                    }
-                    else {
-                        sho_shoot_delay = irandom_range(sho_shoot_delay_min, sho_shoot_delay_max);
-                        if (sho_bullets_left > 0 and !sho_reloading and collision_line(x, y, pointer_x, pointer_y, target, false, true)) {
-                            var sound_to_play = choose(bulletimpact1, bulletimpact2, bulletimpact3, bulletimpact4);
-                            sho_bullets_left -= 1;
-                            audio_play_sound_at(sho_shot, x, y, 0, 160, 1000, 1, false, 0);
-                            var zone_size = point_distance(x, y, pointer_x, pointer_y) * 0.1;
-                            for (var p = 0; p < max_pellets; p++) {
-                                var point_x = irandom_range(pointer_x - zone_size, pointer_x + zone_size);
-                                var point_y = irandom_range(pointer_y - zone_size, pointer_y + zone_size);
-                                shoot(point_x, point_y, sho_damage, sho_penetration)
+                        else {
+                            rev_shoot_delay = irandom_range(rev_shoot_delay_min, rev_shoot_delay_max);
+                            if (rev_bullets_left > 0 and !rev_reloading and pointer_dist < pointer_min_dist) {
+                                audio_play_sound_at(rev_gunshot1, x, y, 0, 160, 1000, 1, false, 0);
+                                var d = rev_accuracy;
+                                var end_x_min = pointer_x - (accuracy * point_distance(x, y, pointer_x, pointer_y) / d);
+                                var end_y_min = pointer_y - (accuracy * point_distance(x, y, pointer_x, pointer_y) / d);
+                                var end_x_max = pointer_x + (accuracy * point_distance(x, y, pointer_x, pointer_y) / d);
+                                var end_y_max = pointer_y + (accuracy * point_distance(x, y, pointer_x, pointer_y) / d);
+                                var point_x = irandom_range(end_x_min, end_x_max);
+                                var point_y = irandom_range(end_y_min, end_y_max);
+                                shoot(point_x, point_y, rev_damage, rev_penetration);
+                                rev_bullets_left -= 1;
                             }
                         }
-                    }
-                    break;
-                case weapons.rifle:
-                    if (point_distance(x, y, target.x, target.y) < 250) {
-                        fire_mode = 0;
-                    }
-                    else {
-                        fire_mode = 1;
-                    }
-                    if (rif_shoot_delay > 0) {
-                        rif_shoot_delay -= 1;
-                    }
-                    else {
-                        if (fire_mode = 0) {
-                            if (rif_burst_delay > 0) {
-                                rif_burst_delay -= 1;
+                        break;
+                    case weapons.shotgun:
+                        if (sho_shoot_delay > 0) {
+                            sho_shoot_delay -= 1;
+                        }
+                        else {
+                            sho_shoot_delay = irandom_range(sho_shoot_delay_min, sho_shoot_delay_max);
+                            if (sho_bullets_left > 0 and !sho_reloading and pointer_dist < pointer_min_dist) {
+                                var sound_to_play = choose(bulletimpact1, bulletimpact2, bulletimpact3, bulletimpact4);
+                                sho_bullets_left -= 1;
+                                audio_play_sound_at(sho_shot, x, y, 0, 160, 1000, 1, false, 0);
+                                var zone_size = point_distance(x, y, pointer_x, pointer_y) * 0.1;
+                                for (var p = 0; p < max_pellets; p++) {
+                                    var point_x = irandom_range(pointer_x - zone_size, pointer_x + zone_size);
+                                    var point_y = irandom_range(pointer_y - zone_size, pointer_y + zone_size);
+                                    shoot(point_x, point_y, sho_damage, sho_penetration)
+                                }
+                            }
+                        }
+                        break;
+                    case weapons.rifle:
+                        if (point_distance(x, y, target.x, target.y) < 250) {
+                            fire_mode = 0;
+                        }
+                        else {
+                            fire_mode = 1;
+                        }
+                        if (rif_shoot_delay > 0) {
+                            rif_shoot_delay -= 1;
+                        }
+                        else {
+                            if (fire_mode = 0) {
+                                if (rif_burst_delay > 0) {
+                                    rif_burst_delay -= 1;
+                                }
+                                else {
+                                    var rif_burst_delay_max = 5;
+                                    rif_burst_delay = rif_burst_delay_max;
+                                    if (burst < max_burst and rif_bullets > 0 and !rif_reloading and pointer_dist < pointer_min_dist) {
+                                        audio_play_sound_at(rif_gunshot1, x, y, 0, 160, 1000, 1, false, 0);
+                                        rif_bullets -= 1;
+                                        var d = rif_accuracy;
+                                        var end_x_min = pointer_x - (accuracy * point_distance(x, y, pointer_x, pointer_y) / d);
+                                        var end_y_min = pointer_y - (accuracy * point_distance(x, y, pointer_x, pointer_y) / d);
+                                        var end_x_max = pointer_x + (accuracy * point_distance(x, y, pointer_x, pointer_y) / d);
+                                        var end_y_max = pointer_y + (accuracy * point_distance(x, y, pointer_x, pointer_y) / d);
+                                        var point_x = irandom_range(end_x_min, end_x_max);
+                                        var point_y = irandom_range(end_y_min, end_y_max);
+                                        shoot(point_x, point_y, rif_damage, rif_penetration);
+                                    }
+                                    else {
+                                        rif_shoot_delay = irandom_range(rif_shoot_delay_min, rif_shoot_delay_max);
+                                        burst = 0;
+                                        max_burst = irandom_range(2, 6);
+                                    }
+                                }
                             }
                             else {
-                                var rif_burst_delay_max = 5;
-                                rif_burst_delay = rif_burst_delay_max;
-                                if (burst < max_burst and rif_bullets > 0 and !rif_reloading and collision_line(x, y, pointer_x, pointer_y, target, false, true)) {
+                                burst = 0;
+                                rif_shoot_delay = irandom_range(rif_shoot_delay_min, rif_shoot_delay_max);
+                                if (rif_bullets > 0 and !rif_reloading and pointer_dist < pointer_min_dist) {
                                     audio_play_sound_at(rif_gunshot1, x, y, 0, 160, 1000, 1, false, 0);
-                                    rif_bullets -= 1;
                                     var d = rif_accuracy;
                                     var end_x_min = pointer_x - (accuracy * point_distance(x, y, pointer_x, pointer_y) / d);
                                     var end_y_min = pointer_y - (accuracy * point_distance(x, y, pointer_x, pointer_y) / d);
@@ -431,32 +541,12 @@ weapon_check = function() {
                                     var point_x = irandom_range(end_x_min, end_x_max);
                                     var point_y = irandom_range(end_y_min, end_y_max);
                                     shoot(point_x, point_y, rif_damage, rif_penetration);
-                                }
-                                else {
-                                    rif_shoot_delay = irandom_range(rif_shoot_delay_min, rif_shoot_delay_max);
-                                    burst = 0;
-                                    max_burst = irandom_range(2, 6);
+                                    rif_bullets -= 1;
                                 }
                             }
                         }
-                        else {
-                            burst = 0;
-                            rif_shoot_delay = irandom_range(rif_shoot_delay_min, rif_shoot_delay_max);
-                            if (rif_bullets > 0 and !rif_reloading and collision_line(x, y, pointer_x, pointer_y, target, false, true)) {
-                                audio_play_sound_at(rif_gunshot1, x, y, 0, 160, 1000, 1, false, 0);
-                                var d = rif_accuracy;
-                                var end_x_min = pointer_x - (accuracy * point_distance(x, y, pointer_x, pointer_y) / d);
-                                var end_y_min = pointer_y - (accuracy * point_distance(x, y, pointer_x, pointer_y) / d);
-                                var end_x_max = pointer_x + (accuracy * point_distance(x, y, pointer_x, pointer_y) / d);
-                                var end_y_max = pointer_y + (accuracy * point_distance(x, y, pointer_x, pointer_y) / d);
-                                var point_x = irandom_range(end_x_min, end_x_max);
-                                var point_y = irandom_range(end_y_min, end_y_max);
-                                shoot(point_x, point_y, rif_damage, rif_penetration);
-                                rif_bullets -= 1;
-                            }
-                        }
-                    }
-                    break;
+                        break;
+                }
             }
         }
     } else {
@@ -784,6 +874,8 @@ tick_move = function() {
                         break;
                 }
             }
+        } else {
+            wander();
         }
     }
 }
@@ -792,15 +884,12 @@ switch_to_player_team = function() { //because of the way i structured this whol
     if (squad != obj_player.squad) {
         squad = obj_player.squad;
         team = teams.player;
-        var team_array = obj_survivor_master.survivors[team];
-        for (var i = 0; i < array_length(team_array); i++) {
-        	var member = team_array[i];
-            if (member.tag == tag) {
-            	array_delete(team_array, i, 1);
-                break;
-            }
-        }
     }
+}
+
+initiate_switch_team_to_homeless_crackhead_bum_protocol = function() {
+    squad = undefined;
+    team = teams.none;
 }
 
 gui_check = function() {

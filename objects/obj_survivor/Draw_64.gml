@@ -37,7 +37,7 @@ if (draw_gui) {
     //healthbar
     
     var hb0x1 = gui_x + 3;
-    var hb0y1 = gui_y + 30;
+    var hb0y1 = name_y + 35;
     var hb0x2 = hb0x1 + 75;
     var hb0y2 = hb0y1 + 15;
     
@@ -46,39 +46,77 @@ if (draw_gui) {
     
     //ask to join squad button
     
-    var b0str = "Ask to join squad";
-    
+    //these are up here so i can make the next button be relative to this
     var b0x1 = gui_x + 3;
-    var b0y1 = gui_y + 60;
-    var b0x2 = b0x1 + 103;
-    var b0y2 = b0y1 + 24;
+    var b0y1 = hb0y2 + 10;
     
-    var b0hovered = false;
-    
-    if (point_in_rectangle(mguix, mguiy, b0x1, b0y1, b0x2, b0y2)) {
-    	b0hovered = true;
-        if (mouse_check_button_pressed(mb_left)) {
-            switch_to_player_team();
+    if (squad != obj_player.squad) {
+        var b0str = "Ask to join squad";
+        
+        var b0x2 = b0x1 + 103;
+        var b0y2 = b0y1 + 24;
+        
+        var b0hovered = false;
+        
+        if (point_in_rectangle(mguix, mguiy, b0x1, b0y1, b0x2, b0y2)) {
+        	b0hovered = true;
+            if (mouse_check_button_pressed(mb_left)) {
+                switch_to_player_team();
+            }
         }
-    }
-    
-    if (b0hovered) {
-    	draw_set_colour(c_red);
-    } else {
-        draw_set_colour(c_black);
-    }
-    draw_rectangle(b0x1, b0y1, b0x2, b0y2, false);
-    draw_set_colour(c_red);
-    draw_rectangle(b0x1, b0y1, b0x2, b0y2, true);
-    
-    var b0strx = b0x1;
-    var b0stry = b0y1;
-    
-    if (b0hovered) {
-    	draw_set_colour(c_black);
-    } else {
+        
+        if (b0hovered) {
+        	draw_set_colour(c_red);
+        } else {
+            draw_set_colour(c_black);
+        }
+        draw_rectangle(b0x1, b0y1, b0x2, b0y2, false);
         draw_set_colour(c_red);
+        draw_rectangle(b0x1, b0y1, b0x2, b0y2, true);
+        
+        var b0strx = b0x1;
+        var b0stry = b0y1;
+        
+        if (b0hovered) {
+        	draw_set_colour(c_black);
+        } else {
+            draw_set_colour(c_red);
+        }
+        draw_set_font(backpackfont2);
+        draw_text(b0strx, b0stry, b0str);
+    } else { //ask to leave squad button
+    	var b0str = "Ask to leave squad";
+        
+        var b0x2 = b0x1 + 113;
+        var b0y2 = b0y1 + 24;
+        
+        var b0hovered = false;
+        
+        if (point_in_rectangle(mguix, mguiy, b0x1, b0y1, b0x2, b0y2)) {
+        	b0hovered = true;
+            if (mouse_check_button_pressed(mb_left)) {
+                initiate_switch_team_to_homeless_crackhead_bum_protocol();
+            }
+        }
+        
+        if (b0hovered) {
+        	draw_set_colour(c_red);
+        } else {
+            draw_set_colour(c_black);
+        }
+        draw_rectangle(b0x1, b0y1, b0x2, b0y2, false);
+        draw_set_colour(c_red);
+        draw_rectangle(b0x1, b0y1, b0x2, b0y2, true);
+        
+        var b0strx = b0x1;
+        var b0stry = b0y1;
+        
+        if (b0hovered) {
+        	draw_set_colour(c_black);
+        } else {
+            draw_set_colour(c_red);
+        }
+        draw_set_font(backpackfont2);
+        draw_text(b0strx, b0stry, b0str);
     }
-    draw_set_font(backpackfont2);
-    draw_text(b0strx, b0stry, b0str);
 }

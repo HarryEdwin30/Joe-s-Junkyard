@@ -4,6 +4,9 @@ function instance_nearest_visible(tx, ty, obj){
         object: noone,
     };
     with (obj) {
+        if (id == other.id) {
+        	continue;
+        }
         if (nearest.object == noone) {
             var vis = !collision_line(tx, ty, x, y, global.closed_obstacles, true, true);
             if (vis) {

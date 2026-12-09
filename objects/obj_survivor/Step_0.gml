@@ -1,3 +1,5 @@
+set_player_relations();
+
 audio_emitter_position(emitter, x, y, 0);
 
 health_check();

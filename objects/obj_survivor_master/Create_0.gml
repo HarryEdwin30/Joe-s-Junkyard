@@ -58,15 +58,16 @@ if (struct_exists(global.data, key)) {
             [],
             []
         ],
-        north_relations: irandom_range(-150, 50),
-        south_relations: irandom_range(-150, 50),
+        north_relations: irandom_range(-150, -100),
+        south_relations: irandom_range(-150, -100),
     }
 }
 
 initialized = data.initialized;
 survivors = data.survivors;
+north_relations = data.north_relations;
+south_relations = data.south_relations;
 
-squads = [];
 
 initialize = function(none_size, north_size, south_size) {
     var total_size = none_size + north_size + south_size;
@@ -161,8 +162,6 @@ function summon_squad(x, y, team, number_of_members) {
             leader: leader,
             state: state,
         }
-        
-        array_push(squads, squad);
         
         var ml = layer_get_id("mainlayer");
         for (var i = 0; i < iterations; i++) {
