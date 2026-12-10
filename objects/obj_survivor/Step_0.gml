@@ -2,19 +2,14 @@ set_player_relations();
 
 audio_emitter_position(emitter, x, y, 0);
 
+alpha_check();
 health_check();
+morale_check();
 
 if pointer_x > x{
     image_xscale = -1;
 }
 else image_xscale = 1;
-
-if (squad != undefined) {
-    if (squad.leader == noone) {
-        squad.leader = id;
-        squad.leader_tag = tag;
-    }
-}
 
 gui_check();
 
@@ -30,3 +25,5 @@ if (can_move) {
 }
 push_out_of_closed();
 //work on interactions with player and other survivors
+//the logic for how to move around enemy humans needs to be done
+//REREAEDEADED MEMEMEMEMEMEMMEMEME you added a switch in weapon check, that's where you'll switch squad states for handling enemies

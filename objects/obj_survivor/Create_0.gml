@@ -2,6 +2,17 @@ if (team == teams.player) {
 	squad = obj_player.squad;
 }
 
+alpha_check = function() {
+    if instance_exists(obj_player){
+        if !collision_line(x, y, obj_player.x, obj_player.y, global.opaque_obstacles, false, undefined) or global.see_all{
+            image_alpha = 1;
+        }
+        else if image_alpha > 0{
+            image_alpha -= 0.01;
+        }
+    }
+}
+
 base_player_relation = relations.neutral;
 player_relation = base_player_relation;
 
@@ -38,6 +49,14 @@ if (squad != undefined) {
     }
 }
 
+morale_check = function() {
+    if (squad != undefined) {
+    	if (squad.morale < 0) {
+        	squad.state = squad_states.holy_shit_fucking_run;
+        }
+    }
+}
+
 health_check = function() {
     if (hp <= 0) {
     	dead = true;
@@ -63,8 +82,6 @@ update_data_struct = function() {
         team_relationship: team_relationship,
     };
     array_push(obj_survivor_master.survivors[team], survivor);
-    show_debug_message("SHIT STARTS HERE");
-    show_debug_message(obj_survivor_master.survivors[team]);
 }
 
 move_tick_delay_max = 30;
@@ -222,14 +239,8 @@ shoot = function(px, py, damage, penetration){
                         } else if (team == teams.player) {
                             valid = false;
                         }
-                    } else if (team != teams.none) {
-                        var teammates = obj_survivor_master.survivors[team];
-                        for (var i = 0; i < array_length(teammates); i++) {
-                        	if (human.tag == teammates[i].tag) {
-                            	valid = false;
-                                break;
-                            }
-                        }
+                    } else if (human.team == team) {
+                        valid = false;
                     }
                     if (valid) {
                     	var sound_to_play = choose(bulletimpact1, bulletimpact2, bulletimpact3, bulletimpact4);
@@ -261,9 +272,11 @@ function nearest_visible_human_enemy(){
             var vis = !collision_line(other.x, other.y, x, y, global.closed_obstacles, true, true);
             if (vis) {
                 if (object_index == obj_player) {
-                    if (other.player_relation < relations.dislike) {
-                        nearest.dist = point_distance(other.x, other.y, x, y);
-                        nearest.object = id;
+                    if (!global.invisible) {
+                        if (other.player_relation < relations.dislike) {
+                            nearest.dist = point_distance(other.x, other.y, x, y);
+                            nearest.object = id;
+                        }
                     }
                 } else if (team != other.team) {
                     nearest.dist = point_distance(other.x, other.y, x, y);
@@ -277,9 +290,11 @@ function nearest_visible_human_enemy(){
             var vis = !collision_line(other.x, other.y, x, y, global.closed_obstacles, true, true);
             if (vis) {
                 if (object_index == obj_player) {
-                    if (other.player_relation < relations.dislike) {
-                        nearest.dist = point_distance(other.x, other.y, x, y);
-                        nearest.object = id;
+                    if (!global.invisible) {
+                        if (other.player_relation < relations.dislike) {
+                            nearest.dist = point_distance(other.x, other.y, x, y);
+                            nearest.object = id;
+                        }
                     }
                 } else if (team != other.team) {
                     nearest.dist = point_distance(other.x, other.y, x, y);
@@ -397,6 +412,12 @@ weapon_check = function() {
     
     var target = get_a_target();
     if (target != noone) {
+        switch (target.object_index) {
+        	case obj_human_parent:
+                break;
+            case obj_zombie_parent:
+                break;
+        }
         if (weapon != owned_weapon) {
         	weapon = owned_weapon;
             var sound = undefined;
@@ -819,24 +840,54 @@ flee = function() {
 
 follow_leader = function() {
     var max_dist = 80;
-    var leader_dist = point_distance(x, y, squad.leader.x, squad.leader.y);
-    if (leader_dist > max_dist) {
-        if (leader_dist > 128) {
-        	sprint = true;
-        }
-        for (var i = 0; i < 1000; i++) {
-            var min_x = squad.leader.x - max_dist;
-            var max_x = squad.leader.x + max_dist;
-            var min_y = squad.leader.y - max_dist;
-            var max_y = squad.leader.y + max_dist;
-        	var target_x = irandom_range(min_x, max_x);
-            var target_y = irandom_range(min_y, max_y);
-            if (!collision_line(target_x, target_y, squad.leader.x, squad.leader.y, global.closed_obstacles, true, true)) {
-                if (!position_meeting(target_x, target_y, global.closed_obstacles)) {
-                	iwillfindyouandiwillrapeyou(target_x, target_y, m_spd);
-                    break;
+    if (instance_exists(squad.leader)) {
+        var leader_dist = point_distance(x, y, squad.leader.x, squad.leader.y);
+        if (leader_dist > max_dist) {
+            if (leader_dist > 128) {
+            	sprint = true;
+            }
+            for (var i = 0; i < 1000; i++) {
+                var min_x = squad.leader.x - max_dist;
+                var max_x = squad.leader.x + max_dist;
+                var min_y = squad.leader.y - max_dist;
+                var max_y = squad.leader.y + max_dist;
+            	var target_x = irandom_range(min_x, max_x);
+                var target_y = irandom_range(min_y, max_y);
+                if (!collision_line(target_x, target_y, squad.leader.x, squad.leader.y, global.closed_obstacles, true, true)) {
+                    if (!position_meeting(target_x, target_y, global.closed_obstacles)) {
+                    	iwillfindyouandiwillrapeyou(target_x, target_y, m_spd);
+                        break;
+                    }
                 }
             }
+        }
+    }
+}
+
+AHHH_HELPPP_HEEELLPP_why_are_you_running_why_are_you_running = function() {
+    if (!(instance_exists(obj_north_fleepoint) || instance_exists(obj_south_fleepoint))) {
+    	return;
+    }
+    var max_dist = 800;
+    var dist = point_distance(x, y, obj_player.x, obj_player.y);
+    var flee_x;
+    var flee_y;
+    switch (team) {
+        case teams.north:
+            flee_x = obj_north_fleepoint.x;
+            flee_y = obj_north_fleepoint.y;
+            break;
+        case teams.south:
+            flee_x = obj_north_fleepoint.x;
+            flee_y = obj_north_fleepoint.y;
+            break;
+    }
+    if (flee_x != undefined && flee_y != undefined) {
+        if (dist < max_dist) {
+            sprint = true;
+        	iwillfindyouandiwillrapeyou(flee_x, flee_y, m_spd);
+        } else {
+            instance_destroy();
         }
     }
 }
@@ -864,6 +915,9 @@ tick_move = function() {
         } else if (squad != undefined) {
             if (tag == squad.leader_tag) {
                 wander();
+                if (squad.state == squad_states.holy_shit_fucking_run) {
+                	AHHH_HELPPP_HEEELLPP_why_are_you_running_why_are_you_running();
+                }
             	flee();
             } else {
                 switch (squad.state) {
@@ -871,6 +925,9 @@ tick_move = function() {
                         break;
                     case squad_states.follow_leader:
                         follow_leader();
+                        break;
+                    case squad_states.holy_shit_fucking_run:
+                        AHHH_HELPPP_HEEELLPP_why_are_you_running_why_are_you_running();
                         break;
                 }
             }
@@ -896,14 +953,14 @@ gui_check = function() {
     draw_outline = false;
     draw_name = false;
     if (position_meeting(mouse_x, mouse_y, id)) {
-        draw_name = true;
-    	var dist = point_distance(x, y, obj_player.x, obj_player.y);
-        if (dist < 128) {
-            if (!collision_line(x, y, obj_player.x, obj_player.y, global.closed_obstacles, true, true)) {
-            	draw_outline = true;
+        if (!collision_line(x, y, obj_player.x, obj_player.y, global.closed_obstacles, true, true)) {
+            draw_name = true;
+        	var dist = point_distance(x, y, obj_player.x, obj_player.y);
+            if (dist < 128) {
+                draw_outline = true;
                 if (mouse_check_button_pressed(mb_right)) {
-                	if (!global.menu) {
-                    	draw_gui = true;
+                    if (!global.menu) {
+                        draw_gui = true;
                         global.menu = true;
                         obj_player.can_move = false;
                         can_move = false;

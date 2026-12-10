@@ -6,8 +6,8 @@
   "name":"obj_t1_supplies",
   "overriddenProperties":[],
   "parent":{
-    "name":"team1",
-    "path":"folders/objects/team1.yy",
+    "name":"teamsouth",
+    "path":"folders/objects/teamsouth.yy",
   },
   "parentObjectId":null,
   "persistent":false,

@@ -156,11 +156,13 @@ function summon_squad(x, y, team, number_of_members) {
         var leader_tag = undefined;
         var leader = noone;
         var state = squad_states.follow_leader;
+        var morale = 100;
         
         var squad = {
             leader_tag: leader_tag,
             leader: leader,
             state: state,
+            morale: morale,
         }
         
         var ml = layer_get_id("mainlayer");

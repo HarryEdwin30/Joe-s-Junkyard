@@ -43,6 +43,6 @@ if (!weapon = 0) {
     if weapon != 0 and weapon != 4 {
         gun_start_x = x + gun_x_distance_from_player;
         gun_start_y = y + gun_y_distance_from_player;
-        draw_sprite_ext(weapon_to_draw, -1, gun_start_x, gun_start_y, 1, image_y_scale, weapon_rotation, c_white, 1);
+        draw_sprite_ext(weapon_to_draw, -1, gun_start_x, gun_start_y, 1, image_y_scale, weapon_rotation, c_white, image_alpha);
     }
 }

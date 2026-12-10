@@ -1,6 +1,11 @@
 if (squad != undefined) {
-    if (tag == squad.leader_tag) {
+    if (dead) {
+    	var morale_loss = irandom_range(10, 75);
+        squad.morale -= morale_loss;
+    }
+    if (id == squad.leader) {
         squad.leader = noone;
+        squad.leader_tag = undefined;
     }
 }
 if (!dead) {
