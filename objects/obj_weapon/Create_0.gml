@@ -72,7 +72,7 @@ ham_base_stamina_usage = 4;
 
 rev_penetration = 0;
 rev_can_shoot = true;
-rev_damage = 100;
+rev_damage = 75;
 rev_reload_delay_left = 0;
 rev_reloading = false;
 rev_max_reload_time = 10;
@@ -85,7 +85,7 @@ sho_shoot_delay = 0;
 sho_reloading = false;
 sho_max_reload_time = 15;
 sho_reload_time_left = sho_max_reload_time;
-sho_damage = 75; //(per pellet)
+sho_damage = 20; //(per pellet)
 sho_reload_delay_left = 0;
 sho_penetration = 3;
 sho_accuracy = 0.2;
@@ -94,7 +94,7 @@ rif_penetration = 0;
 rif_can_shoot = true;
 rif_shoot_delay_max = 5;
 rif_shoot_delay = 0;
-rif_damage = 50;
+rif_damage = 35;
 rif_reloading = false;
 rif_max_reload_time = 90;
 rif_reload_time_left = rif_max_reload_time;
@@ -158,9 +158,18 @@ draw_gun_and_bullets = function() {
 }
 
 shoot = function(px, py, damage, penetration){
+    with (obj_survivor) {
+    	if (squad != undefined) {
+        	if (id == squad.leader) {
+            	gunshot.interest = gunshot_max_interest;
+                gunshot.x = obj_player.x;
+                gunshot.y = obj_player.y;
+            }
+        }
+    }
     if (instance_exists(obj_zombie_parent)) {
-        obj_zombie_parent.target_x = x;
-        obj_zombie_parent.target_y = y;
+        obj_zombie_parent.target_x = obj_player.x;
+        obj_zombie_parent.target_y = obj_player.y;
         obj_zombie_parent.chase_player = true;
         var max_interest = irandom_range(1200, 2000);
         obj_zombie_parent.interest = max_interest;

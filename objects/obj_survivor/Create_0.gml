@@ -49,6 +49,15 @@ if (squad != undefined) {
     }
 }
 
+despawn_check = function() {
+    var dist = point_distance(x, y, obj_player.x, obj_player.y);
+    var max_dist = 1200;
+    if (dist > max_dist) {
+    	instance_destroy();
+    }
+    
+}
+
 morale_check = function() {
     if (squad != undefined) {
     	if (squad.morale < 0) {
@@ -113,7 +122,7 @@ rev_total_bullets = rev_max_total_bullets;
 rev_bullets_left = rev_max_bullets;
 
 rev_can_shoot = true;
-rev_damage = 100;
+rev_damage = 75;
 rev_reload_delay_left = 0;
 rev_reloading = false;
 rev_max_reload_time = 10;
@@ -128,13 +137,13 @@ sho_bullets_left = sho_max_bullets;
 sho_can_shoot = true;
 max_pellets = 8;
 pellets_shot = 0;
-sho_shoot_delay_max = 70;
-sho_shoot_delay_min = 60;
+sho_shoot_delay_max = 60;
+sho_shoot_delay_min = 55;
 sho_shoot_delay = 0;
 sho_reloading = false;
 sho_max_reload_time = 15;
 sho_reload_time_left = sho_max_reload_time;
-sho_damage = 75; //(per pellet)
+sho_damage = 20; //(per pellet)
 sho_reload_delay_left = 0;
 sho_penetration = 3;
 
@@ -152,7 +161,7 @@ rif_shoot_delay_max = 20;
 rif_shoot_delay_min = 5;
 rif_shoot_delay = 0;
 rif_burst_delay = 0;
-rif_damage = 50;
+rif_damage = 35;
 rif_reloading = false;
 rif_max_reload_time = 90;
 rif_reload_time_left = rif_max_reload_time;
@@ -269,7 +278,7 @@ function nearest_visible_human_enemy(){
         	continue;
         }
         if (nearest.object == noone) {
-            var vis = !collision_line(other.x, other.y, x, y, global.closed_obstacles, true, true);
+            var vis = !collision_line(other.x, other.y, x, y, global.opaque_obstacles, true, true);
             if (vis) {
                 if (object_index == obj_player) {
                     if (!global.invisible) {
@@ -287,7 +296,7 @@ function nearest_visible_human_enemy(){
         }
     	var dist = point_distance(other.x, other.y, x, y);
         if (dist < nearest.dist) {
-            var vis = !collision_line(other.x, other.y, x, y, global.closed_obstacles, true, true);
+            var vis = !collision_line(other.x, other.y, x, y, global.opaque_obstacles, true, true);
             if (vis) {
                 if (object_index == obj_player) {
                     if (!global.invisible) {
@@ -412,11 +421,8 @@ weapon_check = function() {
     
     var target = get_a_target();
     if (target != noone) {
-        switch (target.object_index) {
-        	case obj_human_parent:
-                break;
-            case obj_zombie_parent:
-                break;
+        if (target.object_index == obj_human_parent) {
+        	gunshot.interest = 0;
         }
         if (weapon != owned_weapon) {
         	weapon = owned_weapon;
@@ -437,7 +443,7 @@ weapon_check = function() {
         holster_cooldown = max_holster_cooldown;
         var dist = point_distance(x, y, target.x, target.y);
         var dr = 250;
-        if (dist < dr) {
+        if (dist < dr || (target.object_index == obj_player && instance_on_screen(id))) {
             if (!collision_line(x, y, target.x, target.y, global.opaque_obstacles, false, true)) {
                 var pointer_dist = point_distance(target.x, target.y, pointer_x, pointer_y);
                 var pointer_min_dist = 32;
@@ -571,6 +577,9 @@ weapon_check = function() {
             }
         }
     } else {
+        rev_shoot_delay = irandom_range(rev_shoot_delay_min, rev_shoot_delay_max);
+        //sho_shoot_delay = irandom_range(sho_shoot_delay_min, sho_shoot_delay_max);
+        rif_shoot_delay = irandom_range(rif_shoot_delay_min, rif_shoot_delay_max);
         switch (owned_weapon) {
         	case weapons.revolver:
                 if (rev_bullets_left < rev_max_bullets) {
@@ -892,6 +901,24 @@ AHHH_HELPPP_HEEELLPP_why_are_you_running_why_are_you_running = function() {
     }
 }
 
+gunshot_max_interest = 300;
+gunshot = {
+    x: 0,
+    y: 0,
+    interest: 0
+}
+investigate_gunshot = function() {
+    if (gunshot.interest > 0) {
+        var dist = point_distance(x, y, gunshot.x, gunshot.y);
+        var min_dist = 128;
+        if (dist < min_dist && !collision_line(x, y, gunshot.x, gunshot.y, global.closed_obstacles, false, true)) {
+            gunshot.interest -= 1;
+        } else {
+            iwillfindyouandiwillrapeyou(gunshot.x, gunshot.y, m_spd);
+        }
+    }
+}
+
 tick_move = function() {
     if (move_tick_delay > 0) {
     	move_tick_delay -= 1;
@@ -915,6 +942,7 @@ tick_move = function() {
         } else if (squad != undefined) {
             if (tag == squad.leader_tag) {
                 wander();
+                investigate_gunshot();
                 if (squad.state == squad_states.holy_shit_fucking_run) {
                 	AHHH_HELPPP_HEEELLPP_why_are_you_running_why_are_you_running();
                 }

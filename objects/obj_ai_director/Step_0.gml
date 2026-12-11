@@ -4,6 +4,7 @@ if (global.pause) {
 if (enabled) {
     var zone = instance_position(obj_player.x, obj_player.y, obj_spawn_area);
     if (zone != noone) {
+        spawn_human();
         if (global.zombies < max_zombies) {
         	if (spawn_delay > 0) {
             	spawn_delay -= 1;

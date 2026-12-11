@@ -1,3 +1,5 @@
+despawn_check();
+
 set_player_relations();
 
 audio_emitter_position(emitter, x, y, 0);
