@@ -320,6 +320,7 @@
     {"id":{"name":"spr_neuter1","path":"sprites/spr_neuter1/spr_neuter1.yy",},},
     {"id":{"name":"spr_new_game_button","path":"sprites/spr_new_game_button/spr_new_game_button.yy",},},
     {"id":{"name":"spr_officedesk","path":"sprites/spr_officedesk/spr_officedesk.yy",},},
+    {"id":{"name":"spr_pain","path":"sprites/spr_pain/spr_pain.yy",},},
     {"id":{"name":"spr_player","path":"sprites/spr_player/spr_player.yy",},},
     {"id":{"name":"spr_ponly_obs","path":"sprites/spr_ponly_obs/spr_ponly_obs.yy",},},
     {"id":{"name":"spr_rev","path":"sprites/spr_rev/spr_rev.yy",},},

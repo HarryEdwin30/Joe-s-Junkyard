@@ -135,14 +135,17 @@ function summon_survivor(x, y, team) { //this needs work
 }
 
 function summon_squad(x, y, team, number_of_members) {
-    if (team == teams.none) {
+    if (team = teams.player) {
+        show_debug_message("no... you can't do that");
     	return;
     }
-    
     var candidate_count = array_length(survivors[team]);
     var iterations = number_of_members;
     if (candidate_count < number_of_members) {
     	iterations = candidate_count;
+    }
+    if (team == teams.none) {
+    	iterations = 1;
     }
     
     if (iterations > 0) {
@@ -167,7 +170,9 @@ function summon_squad(x, y, team, number_of_members) {
         
         var ml = layer_get_id("mainlayer");
         for (var i = 0; i < iterations; i++) {
-            members[i].squad = squad;
+            if (team != teams.none) {
+            	members[i].squad = squad;
+            }
             var max_dist = 30;
             for (var j = 0; j < 1000; j++) { //just in case
             	var spawn_x = irandom_range(x - max_dist, x + max_dist);

@@ -59,7 +59,7 @@ despawn_check = function() {
 }
 
 morale_check = function() {
-    if (squad != undefined) {
+    if (squad != undefined && squad != obj_player.squad) {
     	if (squad.morale < 0) {
         	squad.state = squad_states.holy_shit_fucking_run;
         }
@@ -902,12 +902,18 @@ AHHH_HELPPP_HEEELLPP_why_are_you_running_why_are_you_running = function() {
 }
 
 gunshot_max_interest = 300;
+//gave gunshot starting values so that they will go towards the player on spawn
 gunshot = {
-    x: 0,
-    y: 0,
-    interest: 0
+    x: obj_player.x,
+    y: obj_player.y,
+    interest: gunshot_max_interest
 }
 investigate_gunshot = function() {
+    if (squad != undefined) {
+    	if (id != squad.leader) {
+        	return;
+        }
+    }
     if (gunshot.interest > 0) {
         var dist = point_distance(x, y, gunshot.x, gunshot.y);
         var min_dist = 128;
@@ -985,14 +991,16 @@ gui_check = function() {
             draw_name = true;
         	var dist = point_distance(x, y, obj_player.x, obj_player.y);
             if (dist < 128) {
-                draw_outline = true;
-                if (mouse_check_button_pressed(mb_right)) {
-                    if (!global.menu) {
-                        draw_gui = true;
-                        global.menu = true;
-                        obj_player.can_move = false;
-                        can_move = false;
-                        path_end();
+                if (player_relation >= relations.dislike) {
+                    draw_outline = true;
+                    if (mouse_check_button_pressed(mb_right)) {
+                        if (!global.menu) {
+                            draw_gui = true;
+                            global.menu = true;
+                            obj_player.can_move = false;
+                            can_move = false;
+                            path_end();
+                        }
                     }
                 }
             }

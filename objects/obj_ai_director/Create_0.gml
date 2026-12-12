@@ -2,22 +2,21 @@ spawn_delay = 0;
 max_zombies = 125;
 enabled = true;
 
-north_squads = 1;
-south_squads = 1;
-no_teamers = 1;
-
-human_types_available = [
-    teams.north, teams.south
+teams_available = [
+    {team: teams.none, spawns: 2},
+    {team: teams.north, spawns: 1},
+    {team: teams.south, spawns: 1},
 ]
 
 spawn_human = function() {
-    if (array_length(human_types_available) <= 0) {
+    if (array_length(teams_available) <= 0) {
     	return;
     }
     if (chance(0.05)) {
         show_debug_message("la gyatttatat");
-        var team_index = irandom_range(0, array_length(human_types_available) - 1);
-    	var team = human_types_available[team_index];
+        var team_index = irandom_range(0, array_length(teams_available) - 1);
+        var team_object = teams_available[team_index];
+    	var team = team_object.team;
         var spawn = {x: 0, y: 0};
         var dist = 500;
         var min_x = obj_player.x - dist;
@@ -48,7 +47,10 @@ spawn_human = function() {
             }
             if (!position_meeting(spawn.x, spawn.y, global.closed_obstacles) and point_in_rectangle(spawn.x, spawn.y, 0, 0, room_width, room_height)) {
                 obj_survivor_master.summon_squad(spawn.x, spawn.y, team, 4);
-                array_delete(human_types_available, team_index, 1);
+                team_object.spawns -= 1;
+                if (team_object.spawns <= 0) {
+                	array_delete(teams_available, team_index, 1);
+                }
                 break;
             }
             array_delete(sides, index, 1);
