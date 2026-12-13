@@ -21,6 +21,13 @@ if weapon_type = 4 and obj_player.stamina > 0{
             }
         }
     }
+    if (instance_exists(obj_survivor)) {
+    	with (obj_survivor) {
+        	if (team != teams.player) {
+            	array_push(enemies, id);
+            }
+        }
+    }
     if (instance_exists(obj_zombie_parent) and !position_meeting(mouse_x, mouse_y, obj_window)) {
         array_push(enemies, obj_zombie_parent);
     }

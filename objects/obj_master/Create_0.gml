@@ -120,6 +120,11 @@ enum squad_states {
     combat = 4,
 }
 
+enum squad_attacks {
+    melee_only = 0,
+    fire_at_will = 1,
+}
+
 enum weapons {
     none = 0,
     revolver = 1,

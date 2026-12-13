@@ -252,7 +252,7 @@ if place_meeting(x, y, global.breakable_obstacles){
     }
     if (n_obs != noone) {
         if (target != noone) {
-            if (chase_player and collision_line(x, y, target.x, target.y, global.closed_obstacles, false, true)){
+            if (chase_player and collision_line(x, y, target.x, target.y, global.opaque_obstacles, false, true)){
                 breaking_something = true;
                 if break_delay > 0{
                     break_delay -= 1;

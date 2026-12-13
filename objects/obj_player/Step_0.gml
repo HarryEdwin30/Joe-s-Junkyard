@@ -2,6 +2,14 @@ if (global.pause) {
 	exit;
 }
 
+if (keyboard_check_pressed(vk_up)) {
+	squad.attack = squad_attacks.fire_at_will;
+    audio_play_sound(item_add_back, 0, false);
+} else if (keyboard_check_pressed(vk_down)) {
+	squad.attack = squad_attacks.melee_only;
+    audio_play_sound(item_add_back, 0, false);
+}
+
 if (hp < last_hp) {
 	audio_play_sound(hurtsound1, 0, false);
     last_hp = hp;

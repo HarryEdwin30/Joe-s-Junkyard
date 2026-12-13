@@ -2,9 +2,6 @@ if !instance_exists(obj_player) or global.pause exit;
 
 if ham_draw_target = true and obj_player.can_move = true{
     if (instance_exists(ham_target)) {
-        if (ham_target.object_index == obj_zombie_parent || object_is_ancestor(ham_target.object_index, obj_zombie_parent)){
-            draw_rectangle(ham_target.x - 8, ham_target.y + 8, ham_target.x + 8, ham_target.y - 8, true);
-        }
         if (ham_target.object_index == obj_window || object_is_ancestor(ham_target.object_index, obj_window)){
             var spr = ham_target.sprite_index;
             var _center_x_offset = (sprite_get_width(spr) / 2 - sprite_get_xoffset(spr)) * ham_target.image_xscale;
@@ -24,6 +21,8 @@ if ham_draw_target = true and obj_player.can_move = true{
             else{
                 draw_rectangle(cx - 16, cy - 8, cx + 16, cy + 9, true);
             }
+        } else {
+        	draw_rectangle(ham_target.x - 8, ham_target.y + 8, ham_target.x + 8, ham_target.y - 8, true);
         }
     }
 }

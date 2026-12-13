@@ -32,6 +32,8 @@ if weapon_rotation < 90{
 }
     
 if (!weapon = 0) {
+    gun_start_x = x + gun_x_distance_from_player;
+    gun_start_y = y + gun_y_distance_from_player;
     if weapon = 1 weapon_to_draw = spr_rev;
         
     if weapon = 2 weapon_to_draw = spr_sho;
@@ -41,8 +43,9 @@ if (!weapon = 0) {
     if weapon = 4 weapon_to_draw = spr_ham;
     
     if weapon != 0 and weapon != 4 {
-        gun_start_x = x + gun_x_distance_from_player;
-        gun_start_y = y + gun_y_distance_from_player;
         draw_sprite_ext(weapon_to_draw, -1, gun_start_x, gun_start_y, 1, image_y_scale, weapon_rotation, c_white, image_alpha);
+    }
+    if weapon == 4 {
+        draw_sprite_ext(weapon_to_draw, -1, gun_start_x, gun_start_y, image_x_scale, 1, 0, c_white, image_alpha);
     }
 }

@@ -1,6 +1,5 @@
 if !instance_exists(obj_player) exit;
 
-draw_set_font(fancyfont);
 draw_set_colour(c_red);
 
 var weapon_string = undefined;
@@ -15,6 +14,7 @@ if weapon_type = 3 weapon_string = "Weapon: Rifle";
     
 if weapon_type = 4 weapon_string = "Weapon: Hammer";
 
+draw_set_font(fancyfont);
 draw_text(5, 385, weapon_string);
 
 if weapon_type = 0 exit;

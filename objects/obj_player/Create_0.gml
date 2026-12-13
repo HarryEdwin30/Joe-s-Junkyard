@@ -35,6 +35,7 @@ squad = {
     leader: id,
     leader_tag: tag,
     state: squad_states.wander,
+    attack: squad_attacks.fire_at_will,
 }
 
 last_hp = hp;

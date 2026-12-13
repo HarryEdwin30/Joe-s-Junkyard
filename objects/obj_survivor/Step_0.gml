@@ -45,4 +45,4 @@ if (can_move) {
 push_out_of_closed();
 //work on interactions with player and other survivors
 //the logic for how to move around enemy humans needs to be done
-//REREAEDEADED MEMEMEMEMEMEMMEMEME you added a switch in weapon check, that's where you'll switch squad states for handling enemies
+//they need melee
