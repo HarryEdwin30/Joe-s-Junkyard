@@ -68,7 +68,6 @@ survivors = data.survivors;
 north_relations = data.north_relations;
 south_relations = data.south_relations;
 
-
 initialize = function(none_size, north_size, south_size) {
     var total_size = none_size + north_size + south_size;
     
@@ -139,13 +138,13 @@ function summon_squad(x, y, team, number_of_members) {
         show_debug_message("no... you can't do that");
     	return;
     }
+    if (team == teams.none) {
+    	number_of_members = 1;
+    }
     var candidate_count = array_length(survivors[team]);
     var iterations = number_of_members;
     if (candidate_count < number_of_members) {
     	iterations = candidate_count;
-    }
-    if (team == teams.none) {
-    	iterations = 1;
     }
     
     if (iterations > 0) {
@@ -158,7 +157,7 @@ function summon_squad(x, y, team, number_of_members) {
         
         var leader_tag = undefined;
         var leader = noone;
-        var state = squad_states.follow_leader;
+        var state = squad_states.wander;
         var morale = 100;
         
         var squad = {
@@ -206,6 +205,6 @@ function summon_player_squad(x, y) {
 }
 
 if (!initialized) {
-	initialize(10, 20, 20);
+	initialize(100, 100, 100);
     initialized = true;
 }

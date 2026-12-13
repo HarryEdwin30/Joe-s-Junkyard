@@ -3,17 +3,16 @@ max_zombies = 125;
 enabled = true;
 
 teams_available = [
-    {team: teams.none, spawns: 2},
-    {team: teams.north, spawns: 1},
-    {team: teams.south, spawns: 1},
+    {team: teams.none, spawns: 10},
+    {team: teams.north, spawns: 5},
+    {team: teams.south, spawns: 5},
 ]
 
 spawn_human = function() {
     if (array_length(teams_available) <= 0) {
     	return;
     }
-    if (chance(0.05)) {
-        show_debug_message("la gyatttatat");
+    if (chance(0.01)) {
         var team_index = irandom_range(0, array_length(teams_available) - 1);
         var team_object = teams_available[team_index];
     	var team = team_object.team;

@@ -34,7 +34,7 @@ hungry = data.hungry;
 squad = {
     leader: id,
     leader_tag: tag,
-    state: squad_states.follow_leader,
+    state: squad_states.wander,
 }
 
 last_hp = hp;

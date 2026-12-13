@@ -73,24 +73,52 @@ health_check = function() {
     }
 }
 
+my_struct = { //just because a variable has "my" in it does not mean it was ai generated, children
+    tag: tag,
+    team: team,
+    gender: gender,
+    name: name,
+    sprite: sprite,
+    squad: undefined,
+    base_hp: base_hp,
+    hp: hp,
+    base_spd: base_spd,
+    base_stamina: base_stamina,
+    owned_weapon: owned_weapon,
+    accuracy: accuracy,
+    def_aim_speed: def_aim_speed,
+    team_relationship: team_relationship,
+};
+
+i_need_to_be_removed_from_the_survivors_list = false;
 update_data_struct = function() {
-    var survivor = {
-        tag: tag,
-        team: team,
-        gender: gender,
-        name: name,
-        sprite: sprite,
-        squad: undefined,
-        base_hp: base_hp,
-        hp: hp,
-        base_spd: base_spd,
-        base_stamina: base_stamina,
-        owned_weapon: owned_weapon,
-        accuracy: accuracy,
-        def_aim_speed: def_aim_speed,
-        team_relationship: team_relationship,
-    };
-    array_push(obj_survivor_master.survivors[team], survivor);
+    if (!i_need_to_be_removed_from_the_survivors_list) {
+        my_struct = {
+            tag: tag,
+            team: team,
+            gender: gender,
+            name: name,
+            sprite: sprite,
+            squad: undefined,
+            base_hp: base_hp,
+            hp: hp,
+            base_spd: base_spd,
+            base_stamina: base_stamina,
+            owned_weapon: owned_weapon,
+            accuracy: accuracy,
+            def_aim_speed: def_aim_speed,
+            team_relationship: team_relationship,
+        };
+        array_push(obj_survivor_master.survivors[team], my_struct);
+    }
+}
+
+remove_data_struct = function() {
+    if (i_need_to_be_removed_from_the_survivors_list) {
+        var my_team = obj_survivor_master.survivors[team];
+    	var index = array_get_index(my_team, my_struct);
+        array_delete(my_team, index, 1);
+    }
 }
 
 move_tick_delay_max = 30;
@@ -288,8 +316,21 @@ function nearest_visible_human_enemy(){
                         }
                     }
                 } else if (team != other.team) {
-                    nearest.dist = point_distance(other.x, other.y, x, y);
-                    nearest.object = id;
+                    var i_fucking_hate_you_and_i_think_you_should_die_you_twat = true;
+                    if (team == teams.player) {
+                    	if (other.player_relation >= relations.dislike) {
+                        	i_fucking_hate_you_and_i_think_you_should_die_you_twat = false;
+                        }
+                    }
+                    if (other.team == teams.player) {
+                    	if (player_relation >= relations.dislike) {
+                        	i_fucking_hate_you_and_i_think_you_should_die_you_twat = false;
+                        }
+                    }
+                    if (i_fucking_hate_you_and_i_think_you_should_die_you_twat) {
+                    	nearest.dist = point_distance(other.x, other.y, x, y);
+                        nearest.object = id;
+                    }
                 }
             }
             continue;
@@ -306,8 +347,21 @@ function nearest_visible_human_enemy(){
                         }
                     }
                 } else if (team != other.team) {
-                    nearest.dist = point_distance(other.x, other.y, x, y);
-                    nearest.object = id;
+                    var i_fucking_hate_you_and_i_think_you_should_die_you_twat = true;
+                    if (team == teams.player) {
+                    	if (other.player_relation >= relations.dislike) {
+                        	i_fucking_hate_you_and_i_think_you_should_die_you_twat = false;
+                        }
+                    }
+                    if (other.team == teams.player) {
+                    	if (player_relation >= relations.dislike) {
+                        	i_fucking_hate_you_and_i_think_you_should_die_you_twat = false;
+                        }
+                    }
+                    if (i_fucking_hate_you_and_i_think_you_should_die_you_twat) {
+                    	nearest.dist = point_distance(other.x, other.y, x, y);
+                        nearest.object = id;
+                    }
                 }
             }
         }
@@ -442,7 +496,7 @@ weapon_check = function() {
         }
         holster_cooldown = max_holster_cooldown;
         var dist = point_distance(x, y, target.x, target.y);
-        var dr = 250;
+        var dr = 310;
         if (dist < dr || (target.object_index == obj_player && instance_on_screen(id))) {
             if (!collision_line(x, y, target.x, target.y, global.opaque_obstacles, false, true)) {
                 var pointer_dist = point_distance(target.x, target.y, pointer_x, pointer_y);
@@ -901,27 +955,31 @@ AHHH_HELPPP_HEEELLPP_why_are_you_running_why_are_you_running = function() {
     }
 }
 
-gunshot_max_interest = 300;
+gunshot_max_interest = 300 / move_tick_delay_max;
 //gave gunshot starting values so that they will go towards the player on spawn
 gunshot = {
     x: obj_player.x,
     y: obj_player.y,
     interest: gunshot_max_interest
 }
-investigate_gunshot = function() {
+check_gunshot = function() {
     if (squad != undefined) {
     	if (id != squad.leader) {
         	return;
         }
-    }
-    if (gunshot.interest > 0) {
-        var dist = point_distance(x, y, gunshot.x, gunshot.y);
-        var min_dist = 128;
-        if (dist < min_dist && !collision_line(x, y, gunshot.x, gunshot.y, global.closed_obstacles, false, true)) {
-            gunshot.interest -= 1;
-        } else {
-            iwillfindyouandiwillrapeyou(gunshot.x, gunshot.y, m_spd);
+        if (gunshot.interest > 0) {
+        	squad.state = squad_states.investigate_gunshot;
         }
+    }
+}
+investigate_gunshot = function() {
+    var dist = point_distance(x, y, gunshot.x, gunshot.y);
+    var min_dist = 128;
+    if (dist < min_dist && !collision_line(x, y, gunshot.x, gunshot.y, global.closed_obstacles, false, true)) {
+        gunshot.interest -= 1;
+        show_debug_message(gunshot.interest);
+    } else {
+        iwillfindyouandiwillrapeyou(gunshot.x, gunshot.y, m_spd);
     }
 }
 
@@ -946,18 +1004,33 @@ tick_move = function() {
         if (zombie_too_close) {
         	flee();
         } else if (squad != undefined) {
-            if (tag == squad.leader_tag) {
-                wander();
-                investigate_gunshot();
-                if (squad.state == squad_states.holy_shit_fucking_run) {
-                	AHHH_HELPPP_HEEELLPP_why_are_you_running_why_are_you_running();
+            if (id == squad.leader) {
+                switch (squad.state) {
+                	default:
+                        wander();
+                        break;
+                    case squad_states.hold:
+                        break;
+                    case squad_states.wander:
+                        wander();
+                        break;
+                    case squad_states.holy_shit_fucking_run:
+                        AHHH_HELPPP_HEEELLPP_why_are_you_running_why_are_you_running();
+                        break;
+                    case squad_states.investigate_gunshot:
+                        investigate_gunshot();
+                        break;
                 }
             	flee();
             } else {
                 switch (squad.state) {
-                	case squad_states.idle:
+                    default:
+                        follow_leader();
                         break;
-                    case squad_states.follow_leader:
+                	case squad_states.hold:
+                        follow_leader();
+                        break;
+                    case squad_states.wander:
                         follow_leader();
                         break;
                     case squad_states.holy_shit_fucking_run:
@@ -967,6 +1040,7 @@ tick_move = function() {
             }
         } else {
             wander();
+            flee();
         }
     }
 }

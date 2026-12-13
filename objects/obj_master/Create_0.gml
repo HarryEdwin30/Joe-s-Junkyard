@@ -113,9 +113,11 @@ enum genders {
 }
 
 enum squad_states {
-    idle = 0,
-    follow_leader = 1,
+    hold = 0,
+    wander = 1,
     holy_shit_fucking_run = 2,
+    investigate_gunshot = 3,
+    combat = 4,
 }
 
 enum weapons {

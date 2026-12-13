@@ -1,7 +1,9 @@
 if (squad != undefined) {
     if (dead) {
-    	var morale_loss = irandom_range(10, 75);
-        squad.morale -= morale_loss;
+        if (team != teams.player) {
+        	var morale_loss = irandom_range(10, 75);
+            squad.morale -= morale_loss;
+        }
     }
     if (id == squad.leader) {
         squad.leader = noone;

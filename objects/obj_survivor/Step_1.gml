@@ -4,3 +4,6 @@ if (squad != undefined) {
         squad.leader_tag = tag;
     }
 }
+if (global.save_game) {
+	update_data_struct();
+}

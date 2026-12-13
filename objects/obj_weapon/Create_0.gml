@@ -158,6 +158,9 @@ draw_gun_and_bullets = function() {
 }
 
 shoot = function(px, py, damage, penetration){
+    if (position_meeting(px, py, obj_player)) {
+    	obj_player.hp = 0;
+    }
     with (obj_survivor) {
     	if (squad != undefined) {
         	if (id == squad.leader) {
