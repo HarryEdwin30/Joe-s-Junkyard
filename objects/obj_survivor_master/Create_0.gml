@@ -173,6 +173,9 @@ function summon_squad(x, y, team, number_of_members) {
             	members[i].squad = squad;
             }
             var max_dist = 30;
+            if (number_of_members == 1) {
+            	max_dist = 0;
+            }
             for (var j = 0; j < 1000; j++) { //just in case
             	var spawn_x = irandom_range(x - max_dist, x + max_dist);
                 var spawn_y = irandom_range(y - max_dist, y + max_dist);
@@ -205,6 +208,6 @@ function summon_player_squad(x, y) {
 }
 
 if (!initialized) {
-	initialize(100, 100, 100);
+	initialize(30, 30, 30);
     initialized = true;
 }

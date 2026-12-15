@@ -4,8 +4,8 @@ enabled = true;
 
 teams_available = [
     {team: teams.none, spawns: 10},
-    {team: teams.north, spawns: 5},
-    {team: teams.south, spawns: 5},
+    {team: teams.north, spawns: 3},
+    {team: teams.south, spawns: 3},
 ]
 
 spawn_human = function() {

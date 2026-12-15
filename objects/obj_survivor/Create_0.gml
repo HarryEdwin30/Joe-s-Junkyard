@@ -50,6 +50,9 @@ if (squad != undefined) {
 }
 
 despawn_check = function() {
+    if (im_a_base_npc) {
+    	return;
+    }
     var dist = point_distance(x, y, obj_player.x, obj_player.y);
     var max_dist = 1200;
     if (dist > max_dist) {
@@ -781,6 +784,19 @@ obstacle_check = function() {
     }
 }
 
+im_a_base_npc = false;
+base_area = noone;
+if (position_meeting(x, y, obj_south_base_area)) { //needs to be or north base area
+	im_a_base_npc = true;
+    switch (team) {
+    	case teams.south:
+            base_area = instance_nearest(x, y, obj_south_base_area);
+            break;
+        case teams.none:
+            im_a_base_npc = false;
+            break;
+    }
+}
 wander_delay_max = 0;
 wander_delay = wander_delay_max;
 wander_target_x = x;
@@ -799,6 +815,12 @@ wander = function() {
             var max_x = x + max_dist;
             var min_y = y - max_dist;
             var max_y = y + max_dist;
+            if (im_a_base_npc) {
+            	min_x = base_area.x;
+                max_x = base_area.x + base_area.sprite_width;
+                min_y = base_area.y;
+                max_y = base_area.y + base_area.sprite_height;
+            }
         	var target_x = irandom_range(min_x, max_x);
             var target_y = irandom_range(min_y, max_y);
             if (point_in_rectangle(target_x, target_y, 0, 0, room_width, room_height)) { //idk bro just in case
@@ -1001,6 +1023,7 @@ AHHH_HELPPP_HEEELLPP_why_are_you_running_why_are_you_running = function() {
     }
     if (flee_x != undefined && flee_y != undefined) {
         if (dist < max_dist) {
+            stamina = base_stamina;
             sprint = true;
         	iwillfindyouandiwillrapeyou(flee_x, flee_y, m_spd);
         } else {
@@ -1058,7 +1081,9 @@ tick_move = function() {
         if (zombie_too_close) {
         	flee();
         } else if (squad != undefined) {
-            if (id == squad.leader) {
+            if (im_a_base_npc) {
+            	wander();
+            } else if (id == squad.leader) {
                 switch (squad.state) {
                 	default:
                         wander();

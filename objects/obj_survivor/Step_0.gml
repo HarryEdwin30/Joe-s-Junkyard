@@ -1,3 +1,14 @@
+if (global.pause) {
+    path_end();
+	exit;
+}
+if (im_a_base_npc) {
+	if (point_distance(x, y, obj_player.x, obj_player.y) > 1000) {
+        path_end();
+    	exit;
+    }
+}
+
 if (i_need_to_be_removed_from_the_survivors_list) {
 	remove_data_struct();
     /* so this shit is really dumb
@@ -44,5 +55,4 @@ if (can_move) {
 }
 push_out_of_closed();
 //work on interactions with player and other survivors
-//the logic for how to move around enemy humans needs to be done
-//they need melee
+//make so when they touch the zone they just forever wander in there
