@@ -139,6 +139,7 @@ if (place_meeting(x, y, obj_window)) {
 if (global.godmode) {
 	m_spd *= 2;
 }
+
 if (place_meeting(x, y, obj_prop_parent)) {
 	m_spd /= 2;
 }

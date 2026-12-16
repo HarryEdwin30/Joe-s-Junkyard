@@ -118,6 +118,7 @@
     {"id":{"name":"obj_master","path":"objects/obj_master/obj_master.yy",},},
     {"id":{"name":"obj_new_game_button","path":"objects/obj_new_game_button/obj_new_game_button.yy",},},
     {"id":{"name":"obj_next_day","path":"objects/obj_next_day/obj_next_day.yy",},},
+    {"id":{"name":"obj_north_base_area","path":"objects/obj_north_base_area/obj_north_base_area.yy",},},
     {"id":{"name":"obj_north_fleepoint","path":"objects/obj_north_fleepoint/obj_north_fleepoint.yy",},},
     {"id":{"name":"obj_officedesk","path":"objects/obj_officedesk/obj_officedesk.yy",},},
     {"id":{"name":"obj_pathfinding","path":"objects/obj_pathfinding/obj_pathfinding.yy",},},

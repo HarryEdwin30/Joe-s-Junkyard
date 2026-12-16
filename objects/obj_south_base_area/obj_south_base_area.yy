@@ -30,7 +30,10 @@
   "resourceType":"GMObject",
   "resourceVersion":"2.0",
   "solid":false,
-  "spriteId":null,
+  "spriteId":{
+    "name":"spr_blank",
+    "path":"sprites/spr_blank/spr_blank.yy",
+  },
   "spriteMaskId":null,
   "visible":true,
 }

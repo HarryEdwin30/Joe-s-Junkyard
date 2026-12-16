@@ -3,7 +3,7 @@ if (global.pause) {
 	exit;
 }
 if (im_a_base_npc) {
-	if (point_distance(x, y, obj_player.x, obj_player.y) > 1000) {
+	if (point_distance(x, y, obj_player.x, obj_player.y) > 600) {
         path_end();
     	exit;
     }

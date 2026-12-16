@@ -786,9 +786,12 @@ obstacle_check = function() {
 
 im_a_base_npc = false;
 base_area = noone;
-if (position_meeting(x, y, obj_south_base_area)) { //needs to be or north base area
+if (position_meeting(x, y, obj_south_base_area) || position_meeting(x, y, obj_north_base_area)) { //needs to be or north base area
 	im_a_base_npc = true;
     switch (team) {
+        case teams.north:
+            base_area = instance_nearest(x, y, obj_north_base_area);
+            break;
     	case teams.south:
             base_area = instance_nearest(x, y, obj_south_base_area);
             break;

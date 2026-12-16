@@ -85,6 +85,7 @@
     {"name":"obj_master","order":7,"path":"objects/obj_master/obj_master.yy",},
     {"name":"obj_new_game_button","order":1,"path":"objects/obj_new_game_button/obj_new_game_button.yy",},
     {"name":"obj_next_day","order":9,"path":"objects/obj_next_day/obj_next_day.yy",},
+    {"name":"obj_north_base_area","order":1,"path":"objects/obj_north_base_area/obj_north_base_area.yy",},
     {"name":"obj_prop_parent","order":4,"path":"objects/obj_prop_parent/obj_prop_parent.yy",},
     {"name":"obj_room_door_back","order":2,"path":"objects/obj_room_door_back/obj_room_door_back.yy",},
     {"name":"obj_room_door","order":1,"path":"objects/obj_room_door/obj_room_door.yy",},
