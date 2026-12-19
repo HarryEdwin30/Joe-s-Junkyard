@@ -33,6 +33,6 @@ function footstep_at(){
             break;
     }
     if (sound != undefined) {
-        audio_play_sound_at(sound, x, y, 0, 100, 200, 1, false, 0);
+        audio_play_sound_at(sound, x, y, 0, 100, 200, 1, false, -11);
     }
 }

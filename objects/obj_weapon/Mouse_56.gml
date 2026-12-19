@@ -11,7 +11,7 @@ if weapon_type = 4{
             stamina_to_lose = obj_player.stamina;
         }
         obj_player.stamina -= stamina_to_lose;
-        audio_play_sound(ham_hit, 0, false);
+        audio_play_sound(ham_hit, 100, false);
         var sound_to_play = undefined;
         if (instance_exists(ham_target)) {
             if (ham_target.object_index == obj_window || object_is_ancestor(ham_target.object_index, obj_window)) {

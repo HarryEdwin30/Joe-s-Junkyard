@@ -237,6 +237,11 @@ shoot = function(px, py, damage, penetration){
                     	valid = false;
                     }
                     if (valid) {
+                        human.base_player_relation = relations.hate;
+                        if (human.team == teams.north || human.team == teams.south) {
+                        	human.im_telling_my_friends = relations.hate;
+                            human.can_you_point_to_where_he_touched_you();
+                        }
                     	var sound_to_play = choose(bulletimpact1, bulletimpact2, bulletimpact3, bulletimpact4);
                         deal_damage(damage, sound_to_play, human, human.x, human.y);
                         penetrations += 1;

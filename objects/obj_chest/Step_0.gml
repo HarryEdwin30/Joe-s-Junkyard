@@ -13,8 +13,8 @@ if (!exists) {
 	instance_destroy();
 }
 
-if instance_exists(obj_player){
-    if !collision_line(x, y, obj_player.x, obj_player.y, global.opaque_obstacles, false, undefined) or global.see_all{
+if (instance_on_screen(id)) {
+	if !collision_line(x, y, obj_player.x, obj_player.y, global.opaque_obstacles, false, undefined) or global.see_all{
         image_alpha = 1;
     }
     else if image_alpha > 0{ 

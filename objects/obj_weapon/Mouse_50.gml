@@ -8,7 +8,7 @@ if weapon_type = 4 and obj_player.stamina > 0{
     }
     
     if ham_charge_up_sound_delay <= 0 and ham_charge < ham_max_charge{
-        audio_play_sound(ham_charge_up, 0, false);
+        audio_play_sound(ham_charge_up, 10, false);
         ham_charge_up_sound_delay = ham_charge_up_sound_delay_max
     }
     ham_charge_up_sound_delay -= 1;
@@ -270,5 +270,5 @@ if weapon_type = 3 and rif_can_shoot = true and rif_shoot_delay <= 0 and fire_mo
     shoot(point_x, point_y, rif_damage, rif_penetration);
     
     rif_bullets_left -= 1;
-    audio_play_sound(rif_gunshot1, 0, false);
+    audio_play_sound(rif_gunshot1, 100, false);
 }

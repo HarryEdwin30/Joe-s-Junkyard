@@ -1,3 +1,3 @@
 walkers = 203;
-runners = 50;
+runners = 100;
 spawn_delay = 10;

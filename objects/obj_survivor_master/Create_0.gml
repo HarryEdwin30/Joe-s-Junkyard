@@ -58,8 +58,8 @@ if (struct_exists(global.data, key)) {
             [],
             []
         ],
-        north_relations: irandom_range(-150, -100),
-        south_relations: irandom_range(-150, -100),
+        north_relations: irandom_range(0, 10),
+        south_relations: irandom_range(0, 10),
     }
 }
 

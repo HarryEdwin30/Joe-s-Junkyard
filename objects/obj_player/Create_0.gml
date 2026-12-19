@@ -43,9 +43,10 @@ last_hp = hp;
 heal_delay_max = 240;
 heal_delay = heal_delay_max;
 
-heal_amount = 2;
+heal_amount = 4;
 
 max_pixels_to_travel = 50;
+min_pixels_to_travel = 10;
 pixels_traveled = max_pixels_to_travel;
 
 last_x = x;

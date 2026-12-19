@@ -66,7 +66,11 @@ last_x = x;
 last_y = y;
 
 if (pixels_traveled <= 0) {
-	pixels_traveled = max_pixels_to_travel;
+    if (hp < 40) {
+    	pixels_traveled = irandom_range(min_pixels_to_travel, max_pixels_to_travel);
+    } else {
+        pixels_traveled = max_pixels_to_travel;
+    }
     footstep();
 }
 
@@ -141,6 +145,10 @@ if (global.godmode) {
 }
 
 if (place_meeting(x, y, obj_prop_parent)) {
+	m_spd /= 2;
+}
+
+if (hp < 40) {
 	m_spd /= 2;
 }
 

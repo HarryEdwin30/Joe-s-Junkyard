@@ -1,3 +1,5 @@
+draw_set_font(fancyfont);
+
 var str = "Scrap: " + string(scrap) + " / " + string(max_scrap);
 
 var xx = x - 50;
@@ -14,7 +16,6 @@ draw_rectangle(x1, y1, x2, y2, false);
 draw_set_colour(c_red);
 draw_rectangle(x1, y1, x2, y2, true);
 
-draw_set_font(fancyfont);
 draw_text(xx, yy, str);
 
 if (position_meeting(mouse_x, mouse_y, id)) {

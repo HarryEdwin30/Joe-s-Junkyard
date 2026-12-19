@@ -11,6 +11,7 @@ if (draw_gui) {
         add_sho = 0;
         add_rif = 0;
     }
+    
     var x1 = gui_x;
     var y1 = gui_y;
     var x2 = x1 + 350;

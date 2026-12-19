@@ -2,6 +2,9 @@ if draw_gui = true{
     var mouse_gui_x = device_mouse_x_to_gui(0);
     var mouse_gui_y = device_mouse_y_to_gui(0);
     
+    draw_rectangle_colour(rx1, ry1, rx2, ry2, c_black, c_black, c_black, c_black, false);
+    draw_rectangle_colour(rx1, ry1, rx2, ry2, c_red, c_red, c_red, c_red, true);
+    
     draw_set_font(backpackfont2);
     draw_set_colour(c_red);
     if chest_empty = true{

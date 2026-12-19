@@ -20,7 +20,7 @@ audio_emitter_position(emitter, x, y, 0);
 
 var play_sound = function(sound) {
     last_sound = sound;
-    current_sound = audio_play_sound_on(emitter, sound, false, 0);
+    current_sound = audio_play_sound_on(emitter, sound, false, -10);
 }
 
 if (!audio_is_playing(current_sound)) {
@@ -96,7 +96,7 @@ var pathfinding_delay_max = 15;
 
 var push_speed = 4;
 
-if (pathfinding_delay <= 0 and !place_meeting(x, y, obj_player)) {
+if (pathfinding_delay <= 0) {
     push_away(obj_zombie_parent, push_speed);
 }
 

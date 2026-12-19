@@ -1,9 +1,11 @@
 {
   "$GMObject":"",
-  "%Name":"obj_t1_supplies",
-  "eventList":[],
+  "%Name":"obj_south_supplies",
+  "eventList":[
+    {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":0,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
+  ],
   "managed":true,
-  "name":"obj_t1_supplies",
+  "name":"obj_south_supplies",
   "overriddenProperties":[],
   "parent":{
     "name":"teamsouth",
