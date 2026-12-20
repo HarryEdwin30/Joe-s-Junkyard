@@ -49,6 +49,7 @@ audio_listener_position(x, y, 0);
 audio_listener_orientation(0, 0, 1, 0, -1, 0);
 
 if hp <= 0{
+    global.menu = false;
     being_attacked = false;
     instance_destroy(obj_backpack);
     instance_destroy(obj_weapon);

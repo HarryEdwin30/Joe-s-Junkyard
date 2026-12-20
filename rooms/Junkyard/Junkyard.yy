@@ -45,6 +45,7 @@
     {"name":"inst_579F69AD","path":"rooms/Junkyard/Junkyard.yy",},
     {"name":"inst_8F2DD3F","path":"rooms/Junkyard/Junkyard.yy",},
     {"name":"inst_1CAE5D66","path":"rooms/Junkyard/Junkyard.yy",},
+    {"name":"inst_51DDC2EC","path":"rooms/Junkyard/Junkyard.yy",},
   ],
   "isDnd":false,
   "layers":[
@@ -119,6 +120,7 @@
         {"$GMRInstance":"v4","%Name":"inst_63A91FFD","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_63A91FFD","objectId":{"name":"obj_toilet","path":"objects/obj_toilet/obj_toilet.yy",},"properties":[],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":-180.0,"scaleX":1.0,"scaleY":1.0,"x":1296.0,"y":1264.0,},
         {"$GMRInstance":"v4","%Name":"inst_515A88C6","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_515A88C6","objectId":{"name":"obj_sink","path":"objects/obj_sink/obj_sink.yy",},"properties":[],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":-180.0,"scaleX":1.0,"scaleY":1.0,"x":1248.0,"y":1264.0,},
         {"$GMRInstance":"v4","%Name":"inst_1CAE5D66","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_1CAE5D66","objectId":{"name":"obj_south_shop","path":"objects/obj_south_shop/obj_south_shop.yy",},"properties":[],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":1.0,"x":720.0,"y":1152.0,},
+        {"$GMRInstance":"v4","%Name":"inst_51DDC2EC","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_51DDC2EC","objectId":{"name":"obj_south_supplies","path":"objects/obj_south_supplies/obj_south_supplies.yy",},"properties":[],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":1.0,"x":688.0,"y":1088.0,},
       ],"layers":[],"name":"chests","properties":[],"resourceType":"GMRInstanceLayer","resourceVersion":"2.0","userdefinedDepth":false,"visible":true,},
     {"$GMRTileLayer":"","%Name":"obstacles","depth":500,"effectEnabled":true,"effectType":null,"gridX":32,"gridY":32,"hierarchyFrozen":false,"inheritLayerDepth":false,"inheritLayerSettings":false,"inheritSubLayers":true,"inheritVisibility":true,"layers":[],"name":"obstacles","properties":[],"resourceType":"GMRTileLayer","resourceVersion":"2.0","tiles":{"SerialiseHeight":125,"SerialiseWidth":125,"TileCompressedData":[
           -50,0,-75,-2147483648,-50,0,-75,-2147483648,-50,0,-18,-2147483648,-2,1,-55,-2147483648,-50,0,-18,-2147483648,

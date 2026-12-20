@@ -1,8 +1,19 @@
 mode = "buy"; //buy or sell
-sell_from = "backpack"; //backpack or base
+storage = "backpack"; //backpack or base
+
+dbs = 0;
+dscrap = 0;
+drev_ammo = 0;
+dsho_ammo = 0;
+drif_ammo = 0;
+
+bs_cost = 10;
+rev_ammo_cost = 2;
+sho_ammo_cost = 2;
+rif_ammo_cost = 15;
 
 gui_x = 150;
-gui_y = 190;
+gui_y = 100;
 
 draw_gui = false;
 draw_outline = false;
