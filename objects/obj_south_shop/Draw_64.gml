@@ -27,8 +27,8 @@ if (draw_gui) {
     
     draw_text(titlex, titley, titlestr);
     
-    var modex1 = x1 + 100;
-    var modey1 = y1 + 5;
+    var modex1 = x1 + 60;
+    var modey1 = y1 + 6;
     
     var modex2 = modex1 + 40;
     var modey2 = modey1 + 22;
@@ -38,10 +38,10 @@ if (draw_gui) {
     if (point_in_rectangle(mguix, mguiy, modex1, modey1, modex2, modey2)) {
     	modehover = true;
         if (mouse_check_button_pressed(mb_left)) {
-        	if (mode == "buy") {
-            	mode = "sell";
+        	if (mode == "Buy") {
+            	mode = "Sell";
             } else {
-                mode = "buy";
+                mode = "Buy";
             }
         }
     }
@@ -64,8 +64,8 @@ if (draw_gui) {
     }
     draw_text(modestrx, modestry, modestr);
     
-    var actionx1 = x1 + 200;
-    var actiony1 = y1 + 10;
+    var actionx1 = x1 + 270;
+    var actiony1 = y1 + 225;
     var actionx2 = actionx1 + 30;
     var actiony2 = actiony1 + 25;
     
@@ -94,7 +94,7 @@ if (draw_gui) {
     draw_text(actionstrx, actionstry, actionstr);
     
     var storx1 = x1 + 200;
-    var story1 = y1 + 100;
+    var story1 = y1 + 170;
     var storx2 = storx1 + 105;
     var story2 = story1 + 42;
     
@@ -103,10 +103,10 @@ if (draw_gui) {
     if (point_in_rectangle(mguix, mguiy, storx1, story1, storx2, story2)) {
     	storhover = true;
         if (mouse_check_button_pressed(mb_left)) {
-        	if (storage == "backpack") {
-            	storage = "base";
+        	if (storage == "Backpack") {
+            	storage = "Base";
             } else {
-                storage = "backpack";
+                storage = "Backpack";
             }
         }
     }
@@ -133,9 +133,9 @@ if (draw_gui) {
     draw_text(storstrx, storstry, storstr);
     draw_text(storstr2x, storstr2y, storstr2);
     
-    if (mode == "buy") {
+    if (mode == "Buy") {
         
-        var buttonx = x1 + 150
+        var buttonx = x1 + 140;
         
         //bs
         
@@ -171,7 +171,7 @@ if (draw_gui) {
         
         var storedbs;
         
-        if (storage == "backpack") {
+        if (storage == "Backpack") {
         	storedbs = obj_backpack.bs;
         } else {
             storedbs = obj_supplies_depot.bs;
@@ -217,7 +217,7 @@ if (draw_gui) {
         
         var storedscrap;
         
-        if (storage == "backpack") {
+        if (storage == "Backpack") {
         	storedscrap = obj_backpack.scrap;
         } else {
             storedscrap = obj_supplies_depot.scrap;
@@ -238,6 +238,43 @@ if (draw_gui) {
         draw_set_colour(c_red);
         draw_text(revammostrx, revammostry, revammostr);
         
+        var b2x1 = buttonx;
+        var b2y1 = revammostry;
+        var b2x2 = b2x1 + 16;
+        var b2y2 = b2y1 + 16;
+        
+        var b2img = 0;
+        
+        if (point_in_rectangle(mguix, mguiy, b2x1, b2y1, b2x2, b2y2)) {
+        	b2img = 1;
+            var reserve = obj_south_supplies.rev_ammo;
+            drev_ammo = la_peace(drev_ammo, reserve);
+        }
+        
+        draw_sprite(spr_drop_button, b2img, b2x1, b2y1);
+        
+        var drevammox = buttonx + 20;
+        var drevammoy = revammostry;
+        var drevammostr = "+" + string(drev_ammo);
+        
+        if (drev_ammo > 0) {
+        	draw_text(drevammox, drevammoy, drevammostr);
+        }
+        
+        var storedrevammo;
+        
+        if (storage == "Backpack") {
+        	storedrevammo = obj_backpack.rev_ammo;
+        } else {
+            storedrevammo = obj_ammo_depot.rev_ammo;
+        }
+        
+        var myrevammox = drevammox + 45;
+        var myrevammoy = revammostry;
+        var myrevammostr = "Stored: " + string(storedrevammo);
+        
+        draw_text(myrevammox, myrevammoy, myrevammostr);
+        
         //shoammo
         
         var shoammostr = "Shotgun Ammo: " + string(obj_south_supplies.sho_ammo);
@@ -247,6 +284,43 @@ if (draw_gui) {
         draw_set_colour(c_red);
         draw_text(shoammostrx, shoammostry, shoammostr);
         
+        var b3x1 = buttonx;
+        var b3y1 = shoammostry;
+        var b3x2 = b3x1 + 16;
+        var b3y2 = b3y1 + 16;
+        
+        var b3img = 0;
+        
+        if (point_in_rectangle(mguix, mguiy, b3x1, b3y1, b3x2, b3y2)) {
+        	b3img = 1;
+            var reserve = obj_south_supplies.sho_ammo;
+            dsho_ammo = la_peace(dsho_ammo, reserve);
+        }
+        
+        draw_sprite(spr_drop_button, b3img, b3x1, b3y1);
+        
+        var dshoammox = buttonx + 20;
+        var dshoammoy = shoammostry;
+        var dshoammostr = "+" + string(dsho_ammo);
+        
+        if (dsho_ammo > 0) {
+        	draw_text(dshoammox, dshoammoy, dshoammostr);
+        }
+        
+        var storedshoammo;
+        
+        if (storage == "Backpack") {
+        	storedshoammo = obj_backpack.sho_ammo;
+        } else {
+            storedshoammo = obj_ammo_depot.sho_ammo;
+        }
+        
+        var myshoammox = dshoammox + 45;
+        var myshoammoy = shoammostry;
+        var myshoammostr = "Stored: " + string(storedshoammo);
+        
+        draw_text(myshoammox, myshoammoy, myshoammostr);
+        
         //rifammo
         
         var rifammostr = "Rifle Ammo: " + string(obj_south_supplies.rif_ammo);
@@ -255,5 +329,158 @@ if (draw_gui) {
         
         draw_set_colour(c_red);
         draw_text(rifammostrx, rifammostry, rifammostr);
+        
+        var b4x1 = buttonx;
+        var b4y1 = rifammostry;
+        var b4x2 = b4x1 + 16;
+        var b4y2 = b4y1 + 16;
+        
+        var b4img = 0;
+        
+        if (point_in_rectangle(mguix, mguiy, b4x1, b4y1, b4x2, b4y2)) {
+        	b4img = 1;
+            var reserve = obj_south_supplies.rif_ammo;
+            drif_ammo = la_peace(drif_ammo, reserve);
+        }
+        
+        draw_sprite(spr_drop_button, b4img, b4x1, b4y1);
+        
+        var drifammox = buttonx + 20;
+        var drifammoy = rifammostry;
+        var drifammostr = "+" + string(drif_ammo);
+        
+        if (drif_ammo > 0) {
+        	draw_text(drifammox, drifammoy, drifammostr);
+        }
+        
+        var storedrifammo;
+        
+        if (storage == "Backpack") {
+        	storedrifammo = obj_backpack.rif_ammo;
+        } else {
+            storedrifammo = obj_ammo_depot.rif_ammo;
+        }
+        
+        var myrifammox = drifammox + 45;
+        var myrifammoy = rifammostry;
+        var myrifammostr = "Stored: " + string(storedrifammo);
+        
+        draw_text(myrifammox, myrifammoy, myrifammostr);
+        
+        //revolver
+        
+        var buybx = x1 + 65;
+        
+        var revstr = "Revolver";
+        var revstrx = x1 + 5;
+        var revstry = rifammostry + 40;
+        
+        draw_set_colour(c_red);
+        draw_text(revstrx, revstry, revstr);
+        
+        var b5x1 = buybx;
+        var b5y1 = revstry;
+        var b5x2 = b5x1 + 30;
+        var b5y2 = b5y1 + 25;
+        
+        var b5hover = false;
+        
+        if (point_in_rectangle(mguix, mguiy, b5x1, b5y1, b5x2, b5y2)) {
+        	b5hover = true;
+        }
+        
+        draw_set_colour(c_black);
+        if (b5hover) {
+        	draw_set_colour(c_red)
+        }
+        draw_rectangle(b5x1, b5y1, b5x2, b5y2, false);
+        draw_set_colour(c_red);
+        draw_rectangle(b5x1, b5y1, b5x2, b5y2, true);
+        
+        var b5str = "Buy";
+        var b5strx = b5x1 + 3;
+        var b5stry = b5y1 + 1;
+        
+        draw_set_colour(c_red);
+        if (b5hover) {
+        	draw_set_colour(c_black);
+        }
+        draw_text(b5strx, b5stry, b5str);
+        
+        //shotgun
+        
+        var shostr = "Shotgun";
+        var shostrx = x1 + 5;
+        var shostry = revstry + 30;
+        
+        draw_set_colour(c_red);
+        draw_text(shostrx, shostry, shostr);
+        
+        var b6x1 = buybx;
+        var b6y1 = shostry;
+        var b6x2 = b6x1 + 30;
+        var b6y2 = b6y1 + 25;
+        
+        var b6hover = false;
+        
+        if (point_in_rectangle(mguix, mguiy, b6x1, b6y1, b6x2, b6y2)) {
+        	b6hover = true;
+        }
+        
+        draw_set_colour(c_black);
+        if (b6hover) {
+        	draw_set_colour(c_red)
+        }
+        draw_rectangle(b6x1, b6y1, b6x2, b6y2, false);
+        draw_set_colour(c_red);
+        draw_rectangle(b6x1, b6y1, b6x2, b6y2, true);
+        
+        var b6str = "Buy";
+        var b6strx = b6x1 + 3;
+        var b6stry = b6y1 + 1;
+        
+        draw_set_colour(c_red);
+        if (b6hover) {
+        	draw_set_colour(c_black);
+        }
+        draw_text(b6strx, b6stry, b6str);
+        
+        //rifle
+        
+        var rifstr = "Rifle";
+        var rifstrx = x1 + 5;
+        var rifstry = shostry + 30;
+        
+        draw_set_colour(c_red);
+        draw_text(rifstrx, rifstry, rifstr);
+        
+        var b7x1 = buybx;
+        var b7y1 = rifstry;
+        var b7x2 = b7x1 + 30;
+        var b7y2 = b7y1 + 25;
+        
+        var b7hover = false;
+        
+        if (point_in_rectangle(mguix, mguiy, b7x1, b7y1, b7x2, b7y2)) {
+        	b7hover = true;
+        }
+        
+        draw_set_colour(c_black);
+        if (b7hover) {
+        	draw_set_colour(c_red)
+        }
+        draw_rectangle(b7x1, b7y1, b7x2, b7y2, false);
+        draw_set_colour(c_red);
+        draw_rectangle(b7x1, b7y1, b7x2, b7y2, true);
+        
+        var b7str = "Buy";
+        var b7strx = b7x1 + 3;
+        var b7stry = b7y1 + 1;
+        
+        draw_set_colour(c_red);
+        if (b7hover) {
+        	draw_set_colour(c_black);
+        }
+        draw_text(b7strx, b7stry, b7str);
     }
 }

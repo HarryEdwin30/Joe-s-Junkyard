@@ -1,5 +1,5 @@
-mode = "buy"; //buy or sell
-storage = "backpack"; //backpack or base
+mode = "Buy"; //buy or sell
+storage = "Backpack"; //backpack or base
 
 dbs = 0;
 dscrap = 0;
@@ -11,6 +11,10 @@ bs_cost = 10;
 rev_ammo_cost = 2;
 sho_ammo_cost = 2;
 rif_ammo_cost = 15;
+
+revcost = 100;
+shocost = 100;
+rifcost = 100;
 
 gui_x = 150;
 gui_y = 100;

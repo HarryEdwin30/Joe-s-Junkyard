@@ -1,6 +1,6 @@
-rev_ammo = 0;
-sho_ammo = 0;
-rif_ammo = 0;
+rev_ammo = 162;
+sho_ammo = 946;
+rif_ammo = 122;
 
 add_rev = 0;
 add_sho = 0;
