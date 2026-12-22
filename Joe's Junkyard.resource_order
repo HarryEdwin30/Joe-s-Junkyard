@@ -138,6 +138,7 @@
     {"name":"bulletimpact3","order":5,"path":"sounds/bulletimpact3/bulletimpact3.yy",},
     {"name":"bulletimpact4","order":3,"path":"sounds/bulletimpact4/bulletimpact4.yy",},
     {"name":"bulletinsert","order":2,"path":"sounds/bulletinsert/bulletinsert.yy",},
+    {"name":"buysound","order":16,"path":"sounds/buysound/buysound.yy",},
     {"name":"cant_do_that","order":3,"path":"sounds/cant_do_that/cant_do_that.yy",},
     {"name":"car_close","order":1,"path":"sounds/car_close/car_close.yy",},
     {"name":"chest_close","order":8,"path":"sounds/chest_close/chest_close.yy",},

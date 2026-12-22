@@ -186,6 +186,7 @@
     {"id":{"name":"bulletimpact3","path":"sounds/bulletimpact3/bulletimpact3.yy",},},
     {"id":{"name":"bulletimpact4","path":"sounds/bulletimpact4/bulletimpact4.yy",},},
     {"id":{"name":"bulletinsert","path":"sounds/bulletinsert/bulletinsert.yy",},},
+    {"id":{"name":"buysound","path":"sounds/buysound/buysound.yy",},},
     {"id":{"name":"cant_do_that","path":"sounds/cant_do_that/cant_do_that.yy",},},
     {"id":{"name":"car_close","path":"sounds/car_close/car_close.yy",},},
     {"id":{"name":"car_open","path":"sounds/car_open/car_open.yy",},},
