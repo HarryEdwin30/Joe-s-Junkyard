@@ -28,18 +28,19 @@ if (global.game_started) {
     global.zombies = instance_number(obj_zombie_parent);
     
     //pause menu
-    if (keyboard_check_pressed(vk_alt)) {
-        room_goto(MainMenu);
-    }
     if (keyboard_check_pressed(vk_escape)) {
     	if (draw_pause_menu = false) {
         	if (!global.menu) {
+                audio_pause_all();
+                audio_play_sound(chest_open, 0, false);
             	global.menu = true;
                 draw_pause_menu = true;
                 global.pause = true;
             }
         }
         else {
+            audio_resume_all();
+            audio_play_sound(chest_close, 0, false);
             global.menu = false;
         	draw_pause_menu = false;
             global.pause = false;

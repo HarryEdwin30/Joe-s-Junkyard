@@ -1,3 +1,7 @@
+if (global.pause) {
+	exit;
+}
+
 if keyboard_check(vk_space){
     if instance_exists(obj_player) and obj_player.can_move = true{
         var dfw = point_distance(obj_player.x, obj_player.y, cx, cy);

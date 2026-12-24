@@ -1,3 +1,7 @@
+if (global.pause) {
+	exit;
+}
+
 if hp <= 0 and !broken{
     broken = true;
     open = true;

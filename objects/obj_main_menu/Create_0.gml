@@ -1,3 +1,13 @@
+delay = 60 * 5 + 60;
+
+if (global.first_opened_for_menu_theme) {
+	global.first_opened_for_menu_theme = false;
+    audio_play_sound(mus_main_menu_song, 0, false);
+} else {
+    audio_play_sound(mus_main_menu_song_no_intro, 0, false);
+    delay = 0;
+}
+
 new_game = function() {
     room_goto(Junkyard);
     global.game_started = true;

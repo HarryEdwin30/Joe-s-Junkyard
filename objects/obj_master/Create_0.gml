@@ -1,3 +1,5 @@
+global.first_opened_for_menu_theme = true;
+
 //randomise the game
 
 randomise();
@@ -75,6 +77,9 @@ set_player_save_spawnpoint = false;
 
 global.pause = false;
 draw_pause_menu = false;
+draw_controls = false;
+draw_main_menu_warning = false;
+draw_quit_warning = false;
 
 //max distance from containers
 

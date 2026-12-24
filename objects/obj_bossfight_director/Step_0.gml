@@ -1,3 +1,6 @@
+if (global.pause) {
+	exit;
+}
 if (position_meeting(mouse_x, mouse_y, id)) {
 	if (point_distance(obj_player.x, obj_player.y, x, y) < 64) {
     	draw_outline = true;

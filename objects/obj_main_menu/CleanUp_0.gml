@@ -1,0 +1,2 @@
+audio_stop_sound(mus_main_menu_song);
+audio_stop_sound(mus_main_menu_song_no_intro);

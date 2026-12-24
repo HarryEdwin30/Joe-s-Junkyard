@@ -1,3 +1,7 @@
+if (global.pause) {
+	exit;
+}
+
 php = get_percent(hp, max_hp, 100);
 
 if (keyboard_check(vk_space)) { //this some nasty shit right here

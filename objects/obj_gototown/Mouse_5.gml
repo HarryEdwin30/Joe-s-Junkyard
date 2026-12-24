@@ -1,3 +1,7 @@
+if (global.pause) {
+	exit;
+}
+
 if (point_distance(obj_player.x, obj_player.y, x, y) < 64) {
     global.need_to_save = true;
 	if (room == Junkyard) {
