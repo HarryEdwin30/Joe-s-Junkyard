@@ -24,6 +24,8 @@ global.save_game = false;
 
 global.game_started = false;
 
+global.hardcore = false;
+
 //screen
 
 window_enable_borderless_fullscreen(true);
@@ -55,10 +57,10 @@ dev_controls_enabled = true;
 
 show_stats = false;
 
-global.godmode = true;
+global.godmode = false;
 global.invisible = false;
 global.zombie_omniscience = false;
-global.see_all = true;
+global.see_all = false;
 
 spawn_mode = "press";
 types = [obj_walker, obj_runner, obj_survivor_test];

@@ -51,8 +51,6 @@ audio_listener_orientation(0, 0, 1, 0, -1, 0);
 if hp <= 0{
     global.menu = false;
     being_attacked = false;
-    instance_destroy(obj_backpack);
-    instance_destroy(obj_weapon);
     room_goto(DeathRoom);
     global.game_started = false;
     audio_stop_all();

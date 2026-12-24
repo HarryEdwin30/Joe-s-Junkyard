@@ -13,7 +13,6 @@ spawn_the_bois_REEEEE = function() {
     var min_y = y;
     var max_y = y + sprite_height;
     for (var i = 0; i < spawns; i++) {
-        show_debug_message("REEE");
         while (true) {
         	var spawn_x = irandom_range(min_x, max_x);
             var spawn_y = irandom_range(min_y, max_y);

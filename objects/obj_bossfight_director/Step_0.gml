@@ -6,7 +6,7 @@ if (position_meeting(mouse_x, mouse_y, id)) {
                 if (!horde_triggered) {
                     horde_triggered = true;
                     obj_next_day.can_sleep = true;
-                    glog("Horde alerted!", 2, hordealert);
+                    audio_play_sound(hordealert, 0, false);
                 	switch (global.game_day) {
                     	case 1:
                             boss1 = true;

@@ -5,8 +5,10 @@ function load_progress(){
     else {
     	progress_data = {
             game_day: 1,
+            hardcore: false
         }
     }
     
     global.game_day = progress_data.game_day;
+    global.hardcore = progress_data.hardcore;
 }
